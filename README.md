@@ -155,6 +155,14 @@ dropped pattern stays in `scripts/lexicon.py` with the reason
 `data/lexicon/provenance.csv`. A false positive can only raise the counts,
 so the reported rates are upper bounds for the patterns used.
 
+## Productivity dimensions (RQ2)
+
+A codebook of eight codes, drawn from DevEx, SPACE and DORA, was applied by
+three language models to 2,000 sampled files. The codebook, the items, the
+labels of each model and the agreement are in `dimensions/` (see its
+`README.md`); `scripts/dimension_items.py`, `dimension_rater.py` and
+`dimension_agreement.py` produce them.
+
 ## Validation by model raters
 
 Three language models of different vendors labelled every pattern match and

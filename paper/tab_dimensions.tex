@@ -1,0 +1,19 @@
+\begin{tabular}{@{}p{0.55\columnwidth}rrrr@{}}
+\toprule
+Dimension (source): what the instruction does; example & Skills & Context & $\kappa_m$ & $\kappa_a$ \\
+\midrule
+Cognitive load (DevEx): describes the code base or keeps code understandable; \emph{``Follow existing patterns in the codebase''} & 64.1\% & 89.2\% & 0.57 & 0.45 \\
+Feedback loops (DevEx): has a check run and its result read; \emph{``Always run pnpm run build after making changes''} & 47.4\% & 49.8\% & 0.70 & 0.33 \\
+Quality safeguards (DORA change failure rate): sets a condition for commit, merge or deploy; \emph{``All steps must pass before creating a PR.''} & 41.4\% & 50.2\% & 0.73 & 0.26 \\
+Flow (DevEx; SPACE efficiency and flow): says when to proceed alone and what is in scope; \emph{``If task is ambiguous, pause and ask before implementing''} & 45.8\% & 44.3\% & 0.68 & 0.59 \\
+Communication (SPACE communication and collaboration): asks for records for other people or sessions; \emph{``Use concise, imperative commit messages''} & 41.2\% & 37.6\% & 0.77 & 0.58 \\
+Delivery flow (DORA deployment frequency, lead time): prescribes commits, branches or releases; \emph{``Push and create PR to dev''} & 21.2\% & 25.6\% & 0.78 & 0.36 \\
+\midrule
+Any of the six & 92.5\% & 97.3\% & & 0.73$^{*}$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Of all sampled files}} \\
+About software development & 58.5\% & 85.3\% & 0.87 & 0.72$^{*}$ \\
+Mentions measuring the work, in any words & 0.9\% & 0.5\% & 0.50 & \\
+\bottomrule
+\multicolumn{5}{@{}p{0.97\columnwidth}@{}}{$\kappa_m$: Fleiss, three models. $\kappa_a$: Cohen, one author and the model majority, on the 78 checked files both judge to be about software ($^{*}$ on all 120 checked files).} \\
+\end{tabular}

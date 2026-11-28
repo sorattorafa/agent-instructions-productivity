@@ -35,3 +35,8 @@ validation/RATER_GUIDE.md
 scripts/validation_sheets.py
 scripts/validation_results.py
 validation/llm/chunks/
+dimensions/*/chunks/
+
+# local notes in Portuguese
+resumo-resultados.txt
+paper/fig/fig_contrast.pdf

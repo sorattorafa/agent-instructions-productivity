@@ -1,0 +1,152 @@
+{
+ "files": {
+  "skills": 60,
+  "context": 60
+ },
+ "n": 120,
+ "codes": {
+  "SW": {
+   "author_y": 83,
+   "models_y": 87,
+   "agreement": 0.8833333333333333,
+   "kappa": 0.7180261832829807,
+   "both_y": 78,
+   "both_n": 28,
+   "disagree": 14
+  },
+  "FB": {
+   "author_y": 25,
+   "models_y": 43,
+   "agreement": 0.7333333333333333,
+   "kappa": 0.3610648918469216,
+   "both_y": 18,
+   "both_n": 70,
+   "disagree": 32
+  },
+  "CL": {
+   "author_y": 63,
+   "models_y": 73,
+   "agreement": 0.85,
+   "kappa": 0.6967144060657119,
+   "both_y": 59,
+   "both_n": 43,
+   "disagree": 18
+  },
+  "FL": {
+   "author_y": 29,
+   "models_y": 42,
+   "agreement": 0.825,
+   "kappa": 0.5857988165680472,
+   "both_y": 25,
+   "both_n": 74,
+   "disagree": 21
+  },
+  "QS": {
+   "author_y": 23,
+   "models_y": 42,
+   "agreement": 0.725,
+   "kappa": 0.32515337423312873,
+   "both_y": 16,
+   "both_n": 71,
+   "disagree": 33
+  },
+  "DL": {
+   "author_y": 7,
+   "models_y": 19,
+   "agreement": 0.8666666666666667,
+   "kappa": 0.3272599859845832,
+   "both_y": 5,
+   "both_n": 99,
+   "disagree": 16
+  },
+  "CO": {
+   "author_y": 17,
+   "models_y": 30,
+   "agreement": 0.8416666666666667,
+   "kappa": 0.5064935064935067,
+   "both_y": 14,
+   "both_n": 87,
+   "disagree": 19
+  },
+  "ME": {
+   "author_y": 0,
+   "models_y": 1,
+   "agreement": 0.9916666666666667,
+   "kappa": 0.0,
+   "both_y": 0,
+   "both_n": 119,
+   "disagree": 1
+  }
+ },
+ "any_dimension": {
+  "author_y": 82,
+  "models_y": 84,
+  "agreement": 0.8833333333333333,
+  "kappa": 0.7265624999999999,
+  "both_y": 76,
+  "both_n": 30,
+  "disagree": 14
+ },
+ "software_files": 78,
+ "software": {
+  "FB": {
+   "author_y": 23,
+   "models_y": 39,
+   "agreement": 0.6666666666666666,
+   "kappa": 0.33333333333333326,
+   "both_y": 18,
+   "both_n": 34,
+   "disagree": 26
+  },
+  "CL": {
+   "author_y": 63,
+   "models_y": 67,
+   "agreement": 0.8461538461538461,
+   "kappa": 0.44876325088339236,
+   "both_y": 59,
+   "both_n": 7,
+   "disagree": 12
+  },
+  "FL": {
+   "author_y": 28,
+   "models_y": 38,
+   "agreement": 0.7948717948717948,
+   "kappa": 0.5867549668874171,
+   "both_y": 25,
+   "both_n": 37,
+   "disagree": 16
+  },
+  "QS": {
+   "author_y": 22,
+   "models_y": 39,
+   "agreement": 0.6282051282051282,
+   "kappa": 0.2564102564102564,
+   "both_y": 16,
+   "both_n": 33,
+   "disagree": 29
+  },
+  "DL": {
+   "author_y": 6,
+   "models_y": 17,
+   "agreement": 0.8333333333333334,
+   "kappa": 0.36226415094339637,
+   "both_y": 5,
+   "both_n": 60,
+   "disagree": 13
+  },
+  "CO": {
+   "author_y": 16,
+   "models_y": 25,
+   "agreement": 0.8333333333333334,
+   "kappa": 0.5771476230191827,
+   "both_y": 14,
+   "both_n": 51,
+   "disagree": 13
+  }
+ },
+ "dimension_codes": {
+  "author": 164,
+  "models": 249,
+  "both": 137
+ }
+}

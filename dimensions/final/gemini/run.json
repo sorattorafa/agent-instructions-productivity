@@ -1,0 +1,6 @@
+{
+ "model": "gemini-3.5-flash",
+ "batch": 5,
+ "workers": 6,
+ "date": "2026-11-17"
+}

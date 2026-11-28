@@ -12,12 +12,16 @@ Figures of the paper. Every value drawn comes from the pipeline outputs.
                files that mention measurement split: framework named only,
                framework and metric, metric only
 
+  fig_contrast.pdf  files that act on a productivity dimension, that mention
+               measuring the work, and that name a framework or metric
+
 Colors: skills blue, context files orange, the same in both figures (pair
 checked for colour-vision deficiency); every series is also labelled in text.
 Output: paper/fig/. Usage: python scripts/figures.py   (run from the repository root)
 """
 from __future__ import annotations
 
+import json
 import os
 
 import matplotlib
@@ -95,52 +99,59 @@ def fig_dataset() -> None:
 
 
 def fig_productivity() -> None:
+    """How the files that name a framework or metric split: framework only,
+    framework and metric, metric only (data/productivity/productivity.csv)."""
     q = pd.read_csv("data/productivity/productivity.csv")
     arts = (("skills", "Skills", SKILLS), ("context", "Context files", CONTEXT))
     g = {c: q[q.corpus == c].set_index("group") for c, _, _ in arts}
-
-    fig, (a, b) = plt.subplots(2, 1, figsize=(WIDTH, 2.75), gridspec_kw={"height_ratios": [2.1, 1], "hspace": 0.62})
-    # (a) rate per 10,000 distinct files, overall and per framework
-    groups = [("any framework/any", "Any of them"), ("DORA/any", "DORA"),
-              ("DevEx/any", "DevEx"), ("SPACE/any", "SPACE")]
-    h = 0.34
-    for k, (key, _) in enumerate(groups):
-        y0 = len(groups) - 1 - k
-        for off, (c, name, color) in zip((h / 2 + 0.02, -h / 2 - 0.02), arts):
-            row = g[c].loc[key]
-            v = 100 * row.pct
-            a.barh(y0 + off, v, height=h, color=color, zorder=2)
-            a.text(v + 0.12, y0 + off, f"{v:.1f}  ({int(row.texts):,} files)", va="center", ha="left", fontsize=6.3,
-                   color=INK)
-    a.set_yticks(range(len(groups)), [lab for _, lab in groups][::-1])
-    a.set_xlim(0, 11.3); a.set_ylim(-0.6, len(groups) - 0.4)
-    a.set_xticks(range(0, 11, 2))
-    a.set_xlabel("per 10,000 distinct files", fontsize=6.5, labelpad=2)
-    a.grid(axis="x", color=GRID, lw=0.5); a.set_axisbelow(True)
-    bare(a)
-    panel(a, "a", "Files that name a framework or one of its metrics")
-    a.legend(handles=[matplotlib.patches.Patch(color=color, label=name) for _, name, color in arts],
-             loc="lower right", frameon=False, fontsize=6.8, handlelength=1, handletextpad=0.4)
-
-    # (b) split of those files
+    fig, b = plt.subplots(figsize=(WIDTH, 0.95))
     shades = ["#0b0b0b", "#8a8983", "#c9c8c1"]
-    names = ["Only cite a framework", "Framework and metric", "Metric only"]
+    names = ["Framework only", "Framework and metric", "Metric only"]
     for y, (c, name, _) in zip((1, 0), arts):
         parts = [int(g[c].loc[k].texts) for k in ("named only", "named and metric", "metric only")]
         tot, left = sum(parts), 0.0
         for v, col, ink in zip(parts, shades, ("white", "white", INK)):
             w = 100 * v / tot
             b.barh(y, w - 0.6, left=left + 0.3, height=0.62, color=col)
-            b.text(left + w / 2, y, f"{w:.0f}%", ha="center", va="center", color=ink, fontsize=7, fontweight="bold")
+            b.text(left + w / 2, y, f"{v:,}", ha="center", va="center", color=ink, fontsize=7, fontweight="bold")
             left += w
     b.set_yticks((1, 0), [name for _, name, _ in arts])
     b.set_xlim(0, 100); b.set_ylim(-0.55, 1.55); b.set_xticks([])
     bare(b)
-    panel(b, "b", "Files that name a metric vs. files that only cite a framework")
     b.legend(handles=[matplotlib.patches.Patch(color=col, label=nm) for col, nm in zip(shades, names)], ncol=3,
              loc="upper center", bbox_to_anchor=(0.42, -0.02), frameon=False, fontsize=6.3,
              handlelength=1, handletextpad=0.4, columnspacing=1.0)
     fig.savefig(os.path.join(OUT, "fig_productivity.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
+def fig_contrast() -> None:
+    """Three steps, per artifact: files whose instructions act on a productivity
+    dimension and files that mention measuring the work (coded sample,
+    dimensions/final/summary.json), and files that name a framework or metric
+    (every distinct content, data/productivity/productivity.csv)."""
+    d = json.load(open("dimensions/final/summary.json"))
+    q = pd.read_csv("data/productivity/productivity.csv")
+    named = {c: float(q[(q.corpus == c) & (q.group == "any framework/any")].pct.iloc[0]) for c in ("skills", "context")}
+    rows = [("Act on a productivity\ndimension (sample)", {c: 100 * d["any_dimension"][c]["p"] for c in named}, 1),
+            ("Mention measuring\nthe work (sample)", {c: 100 * d["codes"]["ME"]["majority"][c]["p"] for c in named}, 1),
+            ("Name a framework or\nmetric (all files)", named, 2)]
+    arts = (("skills", "Skills", SKILLS), ("context", "Context files", CONTEXT))
+    fig, a = plt.subplots(figsize=(WIDTH, 1.55))
+    h = 0.34
+    for k, (label, v, dec) in enumerate(rows):
+        y0 = len(rows) - 1 - k
+        for off, (c, name, color) in zip((h / 2 + 0.02, -h / 2 - 0.02), arts):
+            a.barh(y0 + off, 100, height=h, color=TRACK, zorder=1)
+            a.barh(y0 + off, v[c], height=h, color=color, zorder=2)
+            a.text(v[c] + 1.5, y0 + off, f"{v[c]:.{dec}f}%", va="center", ha="left", fontsize=7, fontweight="bold")
+    a.set_yticks(range(len(rows)), [r[0] for r in rows][::-1])
+    a.set_xlim(0, 100); a.set_ylim(-0.6, len(rows) - 0.4)
+    a.set_xticks(range(0, 101, 25), [f"{v}%" for v in range(0, 101, 25)])
+    bare(a)
+    a.legend(handles=[matplotlib.patches.Patch(color=color, label=name) for _, name, color in arts],
+             loc="lower right", frameon=False, fontsize=6.8, handlelength=1, handletextpad=0.4)
+    fig.savefig(os.path.join(OUT, "fig_contrast.pdf"), bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
 

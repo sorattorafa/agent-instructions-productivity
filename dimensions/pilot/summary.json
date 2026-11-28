@@ -1,0 +1,132 @@
+{
+ "FB": {
+  "share_y": {
+   "claude": 0.225,
+   "gemini": 0.3,
+   "openai": 0.335
+  },
+  "majority": {
+   "skills": 0.23,
+   "context": 0.31
+  },
+  "all_agree": 0.83,
+  "fleiss": 0.7228863290589,
+  "cohen": {
+   "claude_vs_gemini": 0.7307692307692308,
+   "claude_vs_openai": 0.6823457544288333,
+   "gemini_vs_openai": 0.7580645161290324
+  }
+ },
+ "CL": {
+  "share_y": {
+   "claude": 0.385,
+   "gemini": 0.49,
+   "openai": 0.515
+  },
+  "majority": {
+   "skills": 0.31,
+   "context": 0.62
+  },
+  "all_agree": 0.845,
+  "fleiss": 0.7922159167076278,
+  "cohen": {
+   "claude_vs_gemini": 0.7890295358649789,
+   "claude_vs_openai": 0.7417817062270334,
+   "gemini_vs_openai": 0.8500899460323806
+  }
+ },
+ "FL": {
+  "share_y": {
+   "claude": 0.28,
+   "gemini": 0.33,
+   "openai": 0.33
+  },
+  "majority": {
+   "skills": 0.34,
+   "context": 0.29
+  },
+  "all_agree": 0.885,
+  "fleiss": 0.8218343317496387,
+  "cohen": {
+   "claude_vs_gemini": 0.7648165569143933,
+   "claude_vs_openai": 0.8118532455315147,
+   "gemini_vs_openai": 0.8869289914066032
+  }
+ },
+ "QS": {
+  "share_y": {
+   "claude": 0.215,
+   "gemini": 0.28,
+   "openai": 0.425
+  },
+  "majority": {
+   "skills": 0.26,
+   "context": 0.33
+  },
+  "all_agree": 0.735,
+  "fleiss": 0.5845526755852846,
+  "cohen": {
+   "claude_vs_gemini": 0.6396155899626267,
+   "claude_vs_openai": 0.5188627665390925,
+   "gemini_vs_openai": 0.6252676659528906
+  }
+ },
+ "DL": {
+  "share_y": {
+   "claude": 0.105,
+   "gemini": 0.115,
+   "openai": 0.2
+  },
+  "majority": {
+   "skills": 0.07,
+   "context": 0.17
+  },
+  "all_agree": 0.9,
+  "fleiss": 0.7231450719822811,
+  "cohen": {
+   "claude_vs_gemini": 0.8978810314015828,
+   "claude_vs_openai": 0.6387832699619771,
+   "gemini_vs_openai": 0.6840148698884758
+  }
+ },
+ "CO": {
+  "share_y": {
+   "claude": 0.245,
+   "gemini": 0.24,
+   "openai": 0.315
+  },
+  "majority": {
+   "skills": 0.23,
+   "context": 0.31
+  },
+  "all_agree": 0.9,
+  "fleiss": 0.8295454545454543,
+  "cohen": {
+   "claude_vs_gemini": 0.8502994011976047,
+   "claude_vs_openai": 0.827437446074202,
+   "gemini_vs_openai": 0.8142644873699852
+  }
+ },
+ "ME": {
+  "share_y": {
+   "claude": 0.0,
+   "gemini": 0.0,
+   "openai": 0.015
+  },
+  "majority": {
+   "skills": 0.0,
+   "context": 0.0
+  },
+  "all_agree": 0.985,
+  "fleiss": -0.0050251256281513565,
+  "cohen": {
+   "claude_vs_gemini": null,
+   "claude_vs_openai": 0.0,
+   "gemini_vs_openai": 0.0
+  }
+ },
+ "any_dimension_majority": {
+  "skills": 0.54,
+  "context": 0.75
+ }
+}

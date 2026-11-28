@@ -112,21 +112,22 @@ def corpus_table() -> None:
     q = pd.read_csv("data/productivity/productivity_by_target.csv").set_index("target")
     ln = pd.read_csv("data/reuse/file_lengths.csv").set_index("artifact").median_chars
     rows = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
-              r"File & Occ. & Distinct & Redund.\,\% & Chars & Fw.\,\textperthousand \\", r"\midrule",
+              r"File & Occ. & Distinct & Copies\,\% & Chars & Fw. \\", r"\midrule",
               rf"\code{{SKILL.md}} & {n(r.loc['SKILL.md'].occurrences)} & {n(r.loc['SKILL.md'].distinct)} & "
               rf"{pct(r.loc['SKILL.md'].pct_redundant)} & {n(ln['SKILL.md'])} & \FwPermilSkills \\", r"\midrule"]
     for a in TABLE_TARGETS:
         x = r.loc[a]
-        fw = 10 * q.loc[a, "any framework/any"] if a in q.index else 0.0
+        fw = 100 * q.loc[a, "any framework/any"] if a in q.index else 0.0
         name = a.replace("copilot-instructions.md", "copilot-instructions")
         rows.append(rf"\code{{{tex(name)}}} & {n(x.occurrences)} & {n(x.distinct)} & {pct(x.pct_redundant)} & "
-                    rf"{n(ln[a])} & {pct(fw, 2)} \\")
+                    rf"{n(ln[a])} & {pct(fw, 1)} \\")
     c = r.loc["(context, all)"]
     rows += [r"\midrule", rf"All context files & {n(c.occurrences)} & {n(c.distinct)} & {pct(c.pct_redundant)} & "
                           rf"{n(ln['(context, all)'])} & \FwPermilCtx \\",
                r"\bottomrule",
-               r"\multicolumn{6}{@{}l}{Redund.: occurrences that repeat an earlier content. Chars: median length.}\\",
-               r"\multicolumn{6}{@{}l}{Fw.: distinct contents naming a framework or metric, per thousand.}",
+               r"\multicolumn{6}{@{}l}{Copies: occurrences that repeat an earlier content. Chars: median length.}\\",
+               r"\multicolumn{6}{@{}l}{Fw.: distinct contents naming a framework or metric, per 10,000.}\\",
+               r"\multicolumn{6}{@{}l}{A content found under two file types counts in both rows.}",
                r"\end{tabular}"]
     open(os.path.join(REPO, "paper", "tab_corpus.tex"), "w").write("\n".join(rows) + "\n")
     put("MedCharsSkills", n(ln["SKILL.md"])); put("MedCharsCtx", n(ln["(context, all)"]))
@@ -234,7 +235,7 @@ def productivity() -> None:
         a = g.loc["any framework/any"]
         put(f"NAny{suf}", n(a.texts)); put(f"NAnyRepos{suf}", n(a.repos))
         put(f"PctAny{suf}", pct(a.pct, 2))
-        put(f"FwPermil{'Skills' if suf == 'Sk' else 'Ctx'}", pct(10 * a.pct, 2))
+        put(f"FwPermil{'Skills' if suf == 'Sk' else 'Ctx'}", pct(100 * a.pct, 1))  # per 10,000
         mv, mt = g.loc["metric with value"].texts, g.loc["any metric"].texts
         put(f"NMetricValue{suf}", n(mv)); put(f"NMetricAny{suf}", n(mt)); put(f"PctMetricValue{suf}", pct(100 * mv / mt, 0))
         # copies among the occurrences of the contents that mention measurement
@@ -258,9 +259,13 @@ def productivity() -> None:
                     ("SPACE/communication and collaboration", "Comm")):
         put(f"NDim{name}Ct", n(gc.loc[d].texts))
     q = pd.read_csv("data/productivity/productivity_by_target.csv").set_index("target")
-    put("PermilClaudeAgentsDir", pct(10 * q.loc[".claude/agents", "any framework/any"], 2))
-    put("PermilAgentsMd", pct(10 * q.loc["AGENTS.md", "any framework/any"], 2))
-    put("PermilClaudeMd", pct(10 * q.loc["CLAUDE.md", "any framework/any"], 2))
+    put("PermilClaudeAgentsDir", pct(100 * q.loc[".claude/agents", "any framework/any"], 1))  # per 10,000
+    put("NAnyClaudeAgentsDir", n(round(q.loc[".claude/agents", "total"] * q.loc[".claude/agents", "any framework/any"] / 100)))
+    put("PermilAgentsMd", pct(100 * q.loc["AGENTS.md", "any framework/any"], 1))
+    g = pd.read_csv("data/productivity/productivity.csv")
+    for c, suf in (("skills", "Sk"), ("context", "Ct")):
+        put(f"DoraPerTenK{suf}", pct(100 * float(g[(g.corpus == c) & (g.group == "DORA/any")].pct.iloc[0]), 1))
+    put("PermilClaudeMd", pct(100 * q.loc["CLAUDE.md", "any framework/any"], 1))
 
 
 def stats_macros() -> None:
@@ -327,6 +332,9 @@ def phrases_table() -> None:
     j = __import__("json").load(open("data/topics/phrase_contrast.json"))
     put("PctInitSample", pct(j["pct_context_with_init_header"]))
     put("NPhrasesPerArt", str(int((d.artifact == "skill").sum())))
+    for phrase, nm in (("output format", "Output"), ("unit tests", "Unit")):
+        x = d[d.phrase == phrase].iloc[0]
+        put(f"Phr{nm}Sk", pct(x.pct_skills, 1)); put(f"Phr{nm}Ct", pct(x.pct_context, 1))
 
 
 def loose() -> None:
@@ -354,6 +362,132 @@ def model_raters() -> None:
         put(f"Val{suf}MinY", f"{ys[0]:,}"); put(f"Val{suf}MaxY", f"{ys[-1]:,}"); put(f"Val{suf}MidY", f"{ys[1]:,}")
         ks = [v["kappa"] for v in t["pairs"].values()]
         put(f"Val{suf}CohenMin", pct(min(ks), 2)); put(f"Val{suf}CohenMax", pct(max(ks), 2))
+
+
+DIMENSIONS = [  # code, label, source in the frameworks, what the instruction does, a verbatim example (item id)
+    ("CL", "Cognitive load", "DevEx", "describes the code base or keeps code understandable",
+     "Follow existing patterns in the codebase", 388),
+    ("FB", "Feedback loops", "DevEx", "has a check run and its result read",
+     "Always run `pnpm run build` after making changes", 707),
+    ("QS", "Quality safeguards", "DORA change failure rate", "sets a condition for commit, merge or deploy",
+     "All steps must pass before creating a PR.", 421),
+    ("FL", "Flow", "DevEx; SPACE efficiency and flow", "says when to proceed alone and what is in scope",
+     "If task is ambiguous, pause and ask before implementing", 517),
+    ("CO", "Communication", "SPACE communication and collaboration", "asks for records for other people or sessions",
+     "Use concise, imperative commit messages", 232),
+    ("DL", "Delivery flow", "DORA deployment frequency, lead time", "prescribes commits, branches or releases",
+     "Push and create PR to dev", 38),
+]
+
+
+def dimensions() -> None:
+    """Macros and table from dimension_agreement.py: share of sampled files whose
+    instructions act on each productivity dimension (label of at least two of
+    three model raters), with the agreement between the raters."""
+    d = json.load(open("dimensions/final/summary.json"))
+    c, sw = d["codes"], d["software"]
+    name = {"SW": "Sw", "ME": "Me", "CL": "Cl", "FB": "Fb", "FL": "Fl", "QS": "Qs", "CO": "Co", "DL": "Dl"}
+    put("DimNSk", f"{d['items']['skills']:,}"); put("DimNCt", f"{d['items']['context']:,}")
+    put("DimItems", f"{sum(d['items'].values()):,}")
+    put("DimMaxChars", f"{d['max_chars']:,}"); put("DimCutPct", pct(100 * d["cut_share"]))
+    for code, n in name.items():
+        for g, suf in (("skills", "Sk"), ("context", "Ct")):
+            put(f"Dim{n}{suf}", pct(100 * c[code]["majority"][g]["p"]))
+        put(f"Dim{n}Kappa", pct(c[code]["fleiss"], 2))
+    for g, suf in (("skills", "Sk"), ("context", "Ct")):
+        put(f"DimAny{suf}", pct(100 * d["any_dimension"][g]["p"]))
+        put(f"DimAnySw{suf}", pct(100 * sw[g]["any_dimension"]["p"]))
+        put(f"DimMean{suf}", pct(sw[g]["mean_dimensions"]))
+        put(f"DimSwFiles{suf}", f"{sw[g]['files']:,}")
+        put(f"DimMeN{suf}", str(c["ME"]["majority"][g]["y"]))
+    old = {r: json.load(open(f"dimensions/{r}/summary.json")) for r in ("pilot", "retest")}
+    k_old = {r: {k: v["fleiss"] for k, v in (old[r].get("codes") or old[r]).items()
+                 if isinstance(v, dict) and v.get("fleiss") is not None and k not in ("ME", "SW")} for r in old}
+    put("DimPilotKappaMin", pct(min(k_old["pilot"].values()), 2)); put("DimRetestKappaMin", pct(min(k_old["retest"].values()), 2))
+    drawn = pd.read_csv("dimensions/final/items.csv")
+    put("DimDropped", str(int((~drawn.in_dataset).sum()))); put("DimDrawnCt", f"{int((drawn.corpus == 'context').sum()):,}")
+    n_all = sum(d["items"].values())
+    put("DimMeRateMin", pct(100 * min(c["ME"]["raters_y"].values()) / n_all)); put("DimMeRateMax", pct(100 * max(c["ME"]["raters_y"].values()) / n_all))
+    put("DimMeMajority", str(sum(c["ME"]["majority"][g]["y"] for g in ("skills", "context"))))
+    half = 0.0
+    for code, nm in name.items():
+        if code == "SW":
+            continue
+        for g, suf in (("skills", "Sk"), ("context", "Ct")):
+            e = sw[g]["codes"][code]
+            put(f"DimSwOnly{nm}{suf}", pct(100 * e["p"]))
+            half = max(half, 100 * (e["ci95"][1] - e["ci95"][0]) / 2)
+    put("DimHalfWidth", pct(half))
+    mid = [sw[g]["codes"][code]["p"] for code in ("FB", "QS", "FL", "CO") for g in ("skills", "context")]
+    put("DimMidMin", pct(100 * min(mid))); put("DimMidMax", pct(100 * max(mid)))
+    for g, suf in (("skills", "Sk"), ("context", "Ct")):
+        put(f"DimMeSwN{suf}", str(sw[g]["codes"]["ME"]["y"]))
+    import math
+    dims6 = ["CL", "FB", "QS", "FL", "CO", "DL"]
+    put("DimSwKappaMin", pct(min(d["software_kappa"][k] for k in dims6), 2)); put("DimSwKappaMax", pct(max(d["software_kappa"][k] for k in dims6), 2))
+    put("DimSwKappaCl", pct(d["software_kappa"]["CL"], 2))
+    diff = {k: abs(100 * (sw["skills"]["codes"][k]["p"] - sw["context"]["codes"][k]["p"])) for k in dims6}
+    put("DimDiffCl", str(round(diff["CL"]))); put("DimDiffQs", str(round(diff["QS"])))
+    put("DimDiffOtherMax", str(math.ceil(max(v for k, v in diff.items() if k not in ("CL", "QS")))))
+    hw = max(196 * math.sqrt(e["p"] * (1 - e["p"]) / e["n"]) for g in ("skills", "context") for e in [sw[g]["codes"][k] for k in dims6])
+    put("DimHalfWidthUp", pct(math.ceil(hw * 10) / 10))
+    al = d["all_sampled"]["ME"]
+    put("DimMeAllPct", pct(100 * al["p"])); put("DimMeAllLo", pct(100 * al["ci95"][0])); put("DimMeAllHi", pct(100 * al["ci95"][1]))
+    ks = [c[code]["fleiss"] for code in name if code != "ME"]
+    put("DimKappaMin", pct(min(ks), 2)); put("DimKappaMax", pct(max(ks), 2))
+    ys = sorted(c["ME"]["raters_y"].values())
+    put("DimMeMinY", str(ys[0])); put("DimMeMidY", str(ys[1])); put("DimMeMaxY", str(ys[2]))
+    # check by one author on part of the sample (scripts/dimension_human.py)
+    hu = json.load(open("dimensions/human/summary.json"))
+    put("HumN", str(hu["n"])); put("HumPerArt", str(hu["files"]["skills"])); put("HumSwFiles", str(hu["software_files"]))
+    put("HumSwKappa", pct(hu["codes"]["SW"]["kappa"], 2)); put("HumAnyKappa", pct(hu["any_dimension"]["kappa"], 2))
+    put("HumSwAuthor", str(hu["codes"]["SW"]["author_y"])); put("HumSwModels", str(hu["codes"]["SW"]["models_y"]))
+    put("HumAnyAuthor", str(hu["any_dimension"]["author_y"])); put("HumAnyModels", str(hu["any_dimension"]["models_y"]))
+    hk = [e["kappa"] for e in hu["software"].values()]
+    put("HumDimKappaMin", pct(min(hk), 2)); put("HumDimKappaMax", pct(max(hk), 2))
+    dc = hu["dimension_codes"]
+    put("HumCodesAuthor", str(dc["author"])); put("HumCodesModels", str(dc["models"])); put("HumCodesBoth", str(dc["both"]))
+    put("HumCodesBothPct", str(round(100 * dc["both"] / dc["author"])))
+    ratio = [hu["codes"][k]["models_y"] / hu["codes"][k]["author_y"] for k in dims6]
+    put("HumRatioMin", pct(min(ratio))); put("HumRatioMax", pct(max(ratio)))
+    for k, nm in (("CL", "Cl"), ("DL", "Dl")):
+        put(f"Hum{nm}Author", str(hu["codes"][k]["author_y"])); put(f"Hum{nm}Models", str(hu["codes"][k]["models_y"]))
+    put("HumMeAuthor", str(hu["codes"]["ME"]["author_y"])); put("HumMeModels", str(hu["codes"]["ME"]["models_y"]))
+    BS = "\\"
+    end = " " + BS + BS
+    p100 = lambda v: pct(100 * v) + BS + "%"
+    texts = {json.loads(l)["id"]: json.loads(l)["text"] for l in open("dimensions/final/items.jsonl")}
+    ks = d["software_kappa"]
+    rows = [BS + "begin{tabular}{@{}p{0.55" + BS + "columnwidth}rrrr@{}}", BS + "toprule",
+            "Dimension (source): what the instruction does; example & Skills & Context & $" + BS + "kappa_m$ & $" + BS + "kappa_a$" + end, BS + "midrule"]
+    for code, label, origin, gloss, example, item in DIMENSIONS:
+        assert example in texts[item], (code, item)  # the example is verbatim from a coded file
+        m = {g: sw[g]["codes"][code]["p"] for g in ("skills", "context")}
+        quote = tex(example).replace("`", "")
+        rows.append(f"{label} ({origin}): {gloss}; " + BS + f"emph{{``{quote}''}} & {p100(m['skills'])} & {p100(m['context'])} & {pct(ks[code], 2)} & {pct(hu['software'][code]['kappa'], 2)}" + end)
+    al = d["all_sampled"]
+    rows += [BS + "midrule",
+             f"Any of the six & {p100(sw['skills']['any_dimension']['p'])} & {p100(sw['context']['any_dimension']['p'])} & & {pct(hu['any_dimension']['kappa'], 2)}$^{{*}}$" + end,
+             BS + "midrule",
+             BS + "multicolumn{5}{@{}l}{" + BS + "emph{Of all sampled files}}" + end,
+             f"About software development & {p100(c['SW']['majority']['skills']['p'])} & {p100(c['SW']['majority']['context']['p'])} & {pct(c['SW']['fleiss'], 2)} & {pct(hu['codes']['SW']['kappa'], 2)}$^{{*}}$" + end,
+             f"Mentions measuring the work, in any words & {p100(c['ME']['majority']['skills']['p'])} & {p100(c['ME']['majority']['context']['p'])} & {pct(c['ME']['fleiss'], 2)} &" + end,
+             BS + "bottomrule",
+             BS + "multicolumn{5}{@{}p{0.97" + BS + "columnwidth}@{}}{$" + BS + "kappa_m$: Fleiss, three models. $" + BS + "kappa_a$: Cohen, one author and the model majority, on the " + str(hu["software_files"]) + " checked files both judge to be about software ($^{*}$ on all " + str(hu["n"]) + " checked files).}" + end,
+             BS + "end{tabular}"]
+    open(os.path.join(REPO, "paper", "tab_dimensions.tex"), "w").write("\n".join(rows) + "\n")
+
+
+def topics_short() -> None:
+    """Compact topic table: label and share of each artifact's files, by difference."""
+    t = pd.read_csv("data/topics/topics.csv")
+    t["label"] = [LABELS[i].split(" (")[0] for i in t.topic]
+    t = t.assign(diff=t.pct_skills - t.pct_context).sort_values("diff", ascending=False)
+    BS = "\\"
+    rows = [BS + "begin{tabular}{@{}lrr@{}}", BS + "toprule", "Topic & Skills & Context " + BS + BS, BS + "midrule"]
+    rows += [f"{x.label} & {pct(x.pct_skills)}" + BS + f"% & {pct(x.pct_context)}" + BS + "% " + BS + BS for x in t.itertuples()]
+    rows += [BS + "bottomrule", BS + "end{tabular}"]
+    open(os.path.join(REPO, "paper", "tab_topics_short.tex"), "w").write("\n".join(rows) + "\n")
 
 
 def languages() -> None:
@@ -390,5 +524,7 @@ if __name__ == "__main__":
     phrases_table()
     loose()
     model_raters()
+    dimensions()
+    topics_short()
     languages()
     write_macros()
