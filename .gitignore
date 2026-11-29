@@ -32,7 +32,6 @@ validation/GUIA_AVALIADOR.pt.md
 
 # sheets for human raters (not used in the paper) and the per-agent copies of the items
 validation/RATER_GUIDE.md
-scripts/validation_sheets.py
 scripts/validation_results.py
 validation/llm/chunks/
 dimensions/*/chunks/
