@@ -22,7 +22,6 @@ case "$1" in
   local)
     $PY scripts/lexicon.py
     $PY scripts/name_filter.py
-    $PY scripts/origin.py
     $PY scripts/file_lengths.py
     $PY scripts/topics.py
     $PY scripts/phrases.py
@@ -30,12 +29,7 @@ case "$1" in
     $PY scripts/productivity.py
     $PY scripts/overlap.py
     $PY scripts/statistical_tests.py
-    # texts of the files counted in the productivity analysis (remote; skipped if already downloaded)
-    [ -f data/languages/texts_skills.parquet ] || $PY scripts/languages.py download skills
-    [ -f data/languages/texts_context.parquet ] || $PY scripts/languages.py download context
-    $PY scripts/languages.py detect
     $PY scripts/synthesis.py
-    $PY scripts/figures.py
     ;;
   *)
     echo "usage: $0 remote|local"; exit 1 ;;

@@ -139,37 +139,6 @@ GENERIC_WORDS = __import__("phrases").GENERIC_WORDS
 
 def topics_table() -> None:
     t = pd.read_csv("data/topics/topics.csv")
-    rows = [r"\begin{tabular}{@{}p{0.62\columnwidth}rr@{}}", r"\toprule",
-              r"Topic, with top terms and typical phrases & Skills & Context \\", r"\midrule"]
-    t = t.assign(d=t.pct_skills - t.pct_context).sort_values("d", ascending=False)
-    # typical phrases (phrases.py), explicit rule: the first N_PHRASES of the
-    # fit that are also among the 30 typical ones of the held-out sample and
-    # that are not a piece of the /init header (a tool's sentence, not subject
-    # matter); a phrase is dropped if it ends in a generic word ("unless the")
-    # or if it contains or is contained in one already chosen ("unless the user")
-    fit_ph = pd.read_csv("data/topics/phrases_by_topic.csv")
-    va = pd.read_csv("data/topics/heldout/phrases_by_topic.csv")
-    init = "this file provides guidance to claude code claude ai code when working with code in this repository"
-    expr = {}
-    for i, g in fit_ph.sort_values("position").groupby("topic"):
-        ok = set(va[va.topic == i].phrase)
-        chosen = []
-        for e in g.phrase:
-            if e not in ok or e in init or e.split()[-1] in GENERIC_WORDS:
-                continue
-            if any(e in c or c in e for c in chosen):
-                continue
-            chosen.append(e)
-        expr[i] = chosen[:N_PHRASES]
-    for _, x in t.iterrows():
-        terms = ", ".join(str(x.terms).split(", ")[:4])
-        ex = "; ".join(expr[int(x.topic)])
-        # topic label on its own line; terms and phrases indented under it, smaller and grey
-        child = (rf"\par{{\scriptsize\color{{black!65}}\raggedright\leftskip=1em\parskip=0pt "
-                 rf"\textit{{{tex(terms)}}}\par``{tex(ex)}''\par}}\vspace{{-\baselineskip}}")
-        rows.append(rf"{LABELS[int(x.topic)]}{child} & {pct(x.pct_skills)}\% & {pct(x.pct_context)}\% \\[-6pt]")
-    rows += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(REPO, "paper", "tab_topics.tex"), "w").write("\n".join(rows) + "\n")
     d = __import__("json").load(open("data/topics/diagnostics.json"))
     put("NTopicK", str(d["k"]))
     for art, suf in (("skill", "Sk"), ("context", "Ct")):
@@ -193,20 +162,6 @@ def topics_table() -> None:
     for i in LABELS:
         x = t.set_index("topic").loc[i]
         put(f"PctTopic{'ABCDEFGH'[i]}Sk", pct(x.pct_skills)); put(f"PctTopic{'ABCDEFGH'[i]}Ct", pct(x.pct_context))
-
-
-def origin() -> None:
-    o = pd.read_csv("data/reuse/origin_top.csv")
-    sk, ct = o[o.artifact == "SKILL.md"], o[o.artifact != "SKILL.md"]
-    put("NTop", str(len(sk)))
-    put("NTopSkCollection", str((sk.origin_class == "collection").sum()))
-    for col, name in (("anthropics/skills", "Anthropic"), ("obra/superpowers", "Superpowers")):
-        put(f"NTopSk{name}", str((sk.evidence == col).sum()))
-    for cl, name in (("platform", "Platform"), ("pointer", "Pointer"), ("generated", "Generated"),
-                     ("empty", "Empty"), ("other", "Other")):
-        put(f"NTopCt{name}", str((ct.origin_class == cl).sum()))
-    put("NTopCtPlatforms", str(ct[ct.origin_class == "platform"].evidence.nunique()))
-    put("NTopRepoMaxSk", n(sk.repos.max())); put("NTopRepoMaxCt", n(ct.repos.max()))
 
 
 def markers() -> None:
@@ -311,41 +266,6 @@ def masking() -> None:
     put("NReleaseTexts", n(m["distinct_texts"]))
     put("NMaskedEmails", n(m["emails"])); put("NMaskedTokens", n(m["secrets"]))
     put("PctTextsWithEmail", pct(100 * m["texts_with_email"] / m["distinct_texts"]))
-
-
-def phrases_table() -> None:
-    """Table of the phrases most characteristic of each artifact (phrase_contrast.py).
-    Shares over every distinct content when the count stage has run, otherwise the
-    shares in the sample."""
-    full = os.path.exists("data/topics/phrase_counts.csv")
-    d = pd.read_csv("data/topics/phrase_counts.csv" if full else "data/topics/phrase_contrast.csv")
-    rows = [r"\begin{tabular}{@{}lrr@{}}", r"\toprule", r"Phrase & Skills & Context \\", r"\midrule"]
-    for art, head in (("skill", "More frequent in skills"), ("context", "More frequent in context files")):
-        rows.append(rf"\multicolumn{{3}}{{@{{}}l}}{{\emph{{{head}}}}} \\")
-        for _, x in d[d.artifact == art].sort_values("rank").iterrows():
-            rows.append(rf"\quad {tex(x.phrase)} & {pct(x.pct_skills, 2 if full else 1)}\% & {pct(x.pct_context, 2 if full else 1)}\% \\")
-        if art == "skill":
-            rows.append(r"\midrule")
-    rows += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(REPO, "paper", "tab_phrases.tex"), "w").write("\n".join(rows) + "\n")
-    put("PhraseScope", "every distinct content of each dataset" if full else "the topic-model sample")
-    j = __import__("json").load(open("data/topics/phrase_contrast.json"))
-    put("PctInitSample", pct(j["pct_context_with_init_header"]))
-    put("NPhrasesPerArt", str(int((d.artifact == "skill").sum())))
-    for phrase, nm in (("output format", "Output"), ("unit tests", "Unit")):
-        x = d[d.phrase == phrase].iloc[0]
-        put(f"Phr{nm}Sk", pct(x.pct_skills, 1)); put(f"Phr{nm}Ct", pct(x.pct_context, 1))
-
-
-def loose() -> None:
-    """Macros from loose_patterns.py: ceiling given by unqualified expressions."""
-    d = pd.read_csv("data/productivity/loose_patterns.csv")
-    delivery = ["dora", "mttr", "deployment_frequency", "lead_time", "cycle_time", "change_failure"]
-    for c, suf in (("skills", "Sk"), ("context", "Ct")):
-        g = d[d.corpus == c].set_index("expression")
-        put(f"LooseAny{suf}", pct(g.loc["any"].pct, 2)); put(f"LooseKpi{suf}", pct(g.loc["kpi"].pct, 2))
-        put(f"LooseDevExp{suf}", pct(g.loc["developer_experience"].pct, 2))
-        put(f"LooseMaxDelivery{suf}", pct(g.loc[delivery].pct.max(), 2))
 
 
 def model_raters() -> None:
@@ -486,29 +406,6 @@ def dimensions() -> None:
     open(os.path.join(REPO, "paper", "tab_dimensions.tex"), "w").write("\n".join(rows) + "\n")
 
 
-def topics_short() -> None:
-    """Compact topic table: label and share of each artifact's files, by difference."""
-    t = pd.read_csv("data/topics/topics.csv")
-    t["label"] = [LABELS[i].split(" (")[0] for i in t.topic]
-    t = t.assign(diff=t.pct_skills - t.pct_context).sort_values("diff", ascending=False)
-    BS = "\\"
-    rows = [BS + "begin{tabular}{@{}lrr@{}}", BS + "toprule", "Topic & Skills & Context " + BS + BS, BS + "midrule"]
-    rows += [f"{x.label} & {pct(x.pct_skills)}" + BS + f"% & {pct(x.pct_context)}" + BS + "% " + BS + BS for x in t.itertuples()]
-    rows += [BS + "bottomrule", BS + "end{tabular}"]
-    open(os.path.join(REPO, "paper", "tab_topics_short.tex"), "w").write("\n".join(rows) + "\n")
-
-
-def languages() -> None:
-    """Macros from languages.py: share of English and of Chinese among the
-    texts counted in the productivity analysis and in the random sample of each corpus."""
-    d = pd.read_csv("data/languages/languages.csv")
-    for c, suf in (("skills", "Sk"), ("context", "Ct")):
-        g = d[d.corpus == c]
-        share = lambda grp, lang: pct(g[(g.group == grp) & (g.language == lang)].pct.sum())
-        put(f"LangEnRq{suf}", share("productivity", "en")); put(f"LangEnAll{suf}", share("corpus", "en"))
-        put(f"LangZhRq{suf}", share("productivity", "zh")); put(f"LangZhAll{suf}", share("corpus", "zh"))
-
-
 def write_macros() -> None:
     with open(OUTPUT, "w") as fh:
         fh.write("% generated by synthesis.py; do not edit by hand\n")
@@ -521,7 +418,6 @@ def write_macros() -> None:
 
 if __name__ == "__main__":
     corpus_numbers()
-    origin()
     markers()
     productivity()
     corpus_table()
@@ -529,10 +425,6 @@ if __name__ == "__main__":
     stats_macros()
     overlap()
     masking()
-    phrases_table()
-    loose()
     model_raters()
     dimensions()
-    topics_short()
-    languages()
     write_macros()

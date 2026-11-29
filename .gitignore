@@ -8,7 +8,6 @@ data/context/markers/
 data/collection/occurrences.parquet
 data/context_occurrences.parquet
 data/reuse/skills_occurrences.parquet
-data/languages/texts_*.parquet
 # local state and build products
 collector/state/
 logs/
@@ -39,3 +38,4 @@ dimensions/*/chunks/
 # local notes in Portuguese
 resumo-resultados.txt
 paper/fig/fig_contrast.pdf
+data/languages/

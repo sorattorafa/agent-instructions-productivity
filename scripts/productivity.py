@@ -148,7 +148,7 @@ def main() -> None:
                            "texts": t, "pct": round(100 * t / n_corpus, 4), "repos": r, "n_corpus": n_corpus,
                            "occurrences": occ})
             if rot == "any framework/any":
-                # list of the texts that count, for languages.py
+                # list of the texts that count
                 con.sql(f"""COPY (SELECT DISTINCT sha FROM s_x WHERE sha IS NOT NULL ORDER BY sha)
                            TO {q(os.path.join(OUT, f'shas_any_{corpus}.parquet'))} (FORMAT parquet)""")
             if corpus == "context" and dim in ("", "(any)"):
