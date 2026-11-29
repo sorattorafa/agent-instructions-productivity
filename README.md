@@ -17,9 +17,11 @@ Contributions:
   collector, and a characterization of both datasets (how much is copied,
   where the most copied contents come from, what the files talk about).
 - **An analysis of both datasets**:
-  - **RQ1** — What do skills and context files tell the agent?
-  - **RQ2** — Do they name DORA, SPACE or DevEx or their metrics, and do
-    they only cite them or state a value?
+  - **RQ1** — What work do skills and context files instruct agents to do?
+  - **RQ2** — Which practices of productive development do their
+    instructions prescribe?
+  - **RQ3** — How often do the files mention measuring that work, and in
+    what form?
 
 Every number in the paper is a LaTeX macro written by `scripts/synthesis.py`
 from the files in `data/`; nothing is typed by hand.
@@ -30,7 +32,9 @@ from the files in `data/`; nothing is typed by hand.
 scripts/      analysis pipeline (Python)
 collector/    GitHub collector for the context files
 data/         pipeline outputs (small files tracked; large intermediates regenerable)
-paper/        generated numbers and tables (numbers.tex, tab_corpus.tex, tab_topics.tex);
+dimensions/   RQ2: codebook, coded files, labels of three models and of two people
+validation/   RQ3: labels of three models for the pattern matches
+paper/        generated numbers and tables (numbers.tex, tab_corpus.tex, tab_dimensions.tex);
               the paper source is withheld during review
 run_pipeline.sh   runs the steps in order
 requirements.txt  versions used for the results in the paper
