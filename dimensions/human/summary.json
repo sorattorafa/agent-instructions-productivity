@@ -144,6 +144,131 @@
    "disagree": 13
   }
  },
+ "coders": {
+  "codes": {
+   "SW": {
+    "second_y": 85,
+    "agreement": 0.9,
+    "kappa": 0.7619834710743801,
+    "both_y": 78,
+    "both_n": 30,
+    "disagree": 12
+   },
+   "FB": {
+    "second_y": 40,
+    "agreement": 0.725,
+    "kappa": 0.31724137931034496,
+    "both_y": 16,
+    "both_n": 71,
+    "disagree": 33
+   },
+   "CL": {
+    "second_y": 67,
+    "agreement": 0.8833333333333333,
+    "kappa": 0.7652975691533948,
+    "both_y": 58,
+    "both_n": 48,
+    "disagree": 14
+   },
+   "FL": {
+    "second_y": 44,
+    "agreement": 0.8083333333333333,
+    "kappa": 0.5554123711340206,
+    "both_y": 25,
+    "both_n": 72,
+    "disagree": 23
+   },
+   "QS": {
+    "second_y": 35,
+    "agreement": 0.75,
+    "kappa": 0.3271028037383178,
+    "both_y": 14,
+    "both_n": 76,
+    "disagree": 30
+   },
+   "DL": {
+    "second_y": 18,
+    "agreement": 0.875,
+    "kappa": 0.3449781659388645,
+    "both_y": 5,
+    "both_n": 100,
+    "disagree": 15
+   },
+   "CO": {
+    "second_y": 28,
+    "agreement": 0.8583333333333333,
+    "kappa": 0.54136690647482,
+    "both_y": 14,
+    "both_n": 89,
+    "disagree": 17
+   },
+   "ME": {
+    "second_y": 1,
+    "agreement": 0.9916666666666667,
+    "kappa": 0.0,
+    "both_y": 0,
+    "both_n": 119,
+    "disagree": 1
+   }
+  },
+  "any_dimension": {
+   "second_y": 82,
+   "agreement": 0.9166666666666666,
+   "kappa": 0.8074454428754814,
+   "both_y": 77,
+   "both_n": 33,
+   "disagree": 10
+  },
+  "software_files": 78,
+  "software": {
+   "FB": {
+    "agreement": 0.6153846153846154,
+    "kappa": 0.23076923076923084,
+    "both_y": 16,
+    "both_n": 32,
+    "disagree": 30
+   },
+   "CL": {
+    "agreement": 0.8589743589743589,
+    "kappa": 0.5342019543973942,
+    "both_y": 58,
+    "both_n": 9,
+    "disagree": 11
+   },
+   "FL": {
+    "agreement": 0.7692307692307693,
+    "kappa": 0.54177545691906,
+    "both_y": 25,
+    "both_n": 35,
+    "disagree": 18
+   },
+   "QS": {
+    "agreement": 0.6410256410256411,
+    "kappa": 0.23955431754874665,
+    "both_y": 14,
+    "both_n": 36,
+    "disagree": 28
+   },
+   "DL": {
+    "agreement": 0.8461538461538461,
+    "kappa": 0.3858267716535434,
+    "both_y": 5,
+    "both_n": 61,
+    "disagree": 12
+   },
+   "CO": {
+    "agreement": 0.8333333333333334,
+    "kappa": 0.5771476230191827,
+    "both_y": 14,
+    "both_n": 51,
+    "disagree": 13
+   }
+  },
+  "dimension_codes": {
+   "second": 232,
+   "both": 132
+  }
+ },
  "dimension_codes": {
   "author": 164,
   "models": 249,

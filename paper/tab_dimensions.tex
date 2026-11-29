@@ -1,19 +1,19 @@
-\begin{tabular}{@{}p{0.55\columnwidth}rrrr@{}}
+\begin{tabular}{@{}p{0.49\columnwidth}rrrrr@{}}
 \toprule
-Dimension (source): what the instruction does; example & Skills & Context & $\kappa_m$ & $\kappa_a$ \\
+Dimension (source): what the instruction does; example & Skills & Context & $\kappa_m$ & $\kappa_a$ & $\kappa_h$ \\
 \midrule
-Cognitive load (DevEx): describes the code base or keeps code understandable; \emph{``Follow existing patterns in the codebase''} & 64.1\% & 89.2\% & 0.57 & 0.45 \\
-Feedback loops (DevEx): has a check run and its result read; \emph{``Always run pnpm run build after making changes''} & 47.4\% & 49.8\% & 0.70 & 0.33 \\
-Quality safeguards (DORA change failure rate): sets a condition for commit, merge or deploy; \emph{``All steps must pass before creating a PR.''} & 41.4\% & 50.2\% & 0.73 & 0.26 \\
-Flow (DevEx; SPACE efficiency and flow): says when to proceed alone and what is in scope; \emph{``If task is ambiguous, pause and ask before implementing''} & 45.8\% & 44.3\% & 0.68 & 0.59 \\
-Communication (SPACE communication and collaboration): asks for records for other people or sessions; \emph{``Use concise, imperative commit messages''} & 41.2\% & 37.6\% & 0.77 & 0.58 \\
-Delivery flow (DORA deployment frequency, lead time): prescribes commits, branches or releases; \emph{``Push and create PR to dev''} & 21.2\% & 25.6\% & 0.78 & 0.36 \\
+Cognitive load (DevEx): describes the code base or keeps code understandable; \emph{``Follow existing patterns in the codebase''} & 64.1\% & 89.2\% & 0.57 & 0.45 & 0.53 \\
+Feedback loops (DevEx): has a check run and its result read; \emph{``Always run pnpm run build after making changes''} & 47.4\% & 49.8\% & 0.70 & 0.33 & 0.23 \\
+Quality safeguards (DORA change failure rate): sets a condition for commit, merge or deploy; \emph{``All steps must pass before creating a PR.''} & 41.4\% & 50.2\% & 0.73 & 0.26 & 0.24 \\
+Flow (DevEx; SPACE efficiency and flow): says when to proceed alone and what is in scope; \emph{``If task is ambiguous, pause and ask before implementing''} & 45.8\% & 44.3\% & 0.68 & 0.59 & 0.54 \\
+Communication (SPACE communication and collaboration): asks for records for other people or sessions; \emph{``Use concise, imperative commit messages''} & 41.2\% & 37.6\% & 0.77 & 0.58 & 0.58 \\
+Delivery flow (DORA deployment frequency, lead time): prescribes commits, branches or releases; \emph{``Push and create PR to dev''} & 21.2\% & 25.6\% & 0.78 & 0.36 & 0.39 \\
 \midrule
-Any of the six & 92.5\% & 97.3\% & & 0.73$^{*}$ \\
+Any of the six & 92.5\% & 97.3\% & & 0.73$^{*}$ & 0.81$^{*}$ \\
 \midrule
-\multicolumn{5}{@{}l}{\emph{Of all sampled files}} \\
-About software development & 58.5\% & 85.3\% & 0.87 & 0.72$^{*}$ \\
-Mentions measuring the work, in any words & 0.9\% & 0.5\% & 0.50 & \\
+\multicolumn{6}{@{}l}{\emph{Of all sampled files}} \\
+About software development & 58.5\% & 85.3\% & 0.87 & 0.72$^{*}$ & 0.76$^{*}$ \\
+Mentions measuring the work, in any words & 0.9\% & 0.5\% & 0.50 & & \\
 \bottomrule
-\multicolumn{5}{@{}p{0.97\columnwidth}@{}}{$\kappa_m$: Fleiss, three models. $\kappa_a$: Cohen, one author and the model majority, on the 78 checked files both judge to be about software ($^{*}$ on all 120 checked files).} \\
+\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{$\kappa_m$: Fleiss, three models. Cohen on the checked files: $\kappa_a$, the author and the model majority; $\kappa_h$, the author and the second coder; each on the 78 files that both sides judge to be about software ($^{*}$ on all 120).} \\
 \end{tabular}

@@ -4,7 +4,7 @@ A codebook (`CODEBOOK.md`) defines eight codes: whether a file is about
 developing software, six dimensions taken from DevEx, SPACE and DORA, and
 whether the file mentions measuring the work. Three language models of
 different vendors coded the files, each alone and with the same codebook.
-One author coded 120 of the final files as a check (see below).
+Two people coded 120 of the final files as a check (see below).
 
 | Folder | Codebook | Files | Use |
 |---|---|---|---|
@@ -51,17 +51,24 @@ and 85.3% of the context files (kappa 0.87); measurement in any words (ME)
 0.9% and 0.5% (kappa 0.50). At least one of the six dimensions: 54.1% and
 83.0%; among the files about software development, 92.5% and 97.3%.
 
-## Check by one author (`human/`)
+## Check by two people (`human/`)
 
-One author coded 120 files of `final/` (60 per artifact, drawn at random)
-with the same codebook and without the model labels. `human/labels.csv`
-holds the labels and `scripts/dimension_human.py` compares them with the
-model majority (`human/summary.json`). Cohen's kappa on the 120 files is
-0.72 for SW and 0.73 for "at least one dimension". On the 78 files that
-both judge to be about software it is 0.45 (CL), 0.33 (FB), 0.26 (QS),
-0.59 (FL), 0.58 (CO) and 0.36 (DL): the models assign single dimensions
-more often than the author (249 codes against 164, 137 in common), so the
-shares per dimension above are upper estimates.
+One author and a second coder, a software developer who is not an author,
+each coded 120 files of `final/` (60 per artifact, drawn at random) with
+the same codebook, without the model labels and without each other's.
+`human/labels.csv` holds the author's labels and `human/labels_second.csv`
+the second coder's; `scripts/dimension_human.py` compares the author with
+the model majority and with the second coder (`human/summary.json`).
+
+| | Author and model majority | Author and second coder |
+|---|---|---|
+| About software development (120 files) | 0.72 | 0.76 |
+| At least one dimension (120 files) | 0.73 | 0.81 |
+| Single dimensions (78 files both judge to be about software) | 0.26 to 0.59 | 0.23 to 0.58 |
+
+Over the 120 files the author gave 164 dimension codes, the second coder
+232 and the models 249, so the shares per dimension above are less certain
+than the share of files that address any dimension.
 
 ## Scripts
 
@@ -70,4 +77,4 @@ shares per dimension above are upper estimates.
 | `scripts/dimension_items.py` | draws the files of a run (`DIMENSION_RUN=pilot\|retest\|final`) |
 | `scripts/dimension_rater.py` | sends the codebook and the items to an API (a key is needed) |
 | `scripts/dimension_agreement.py` | shares per code and artifact, Cohen's and Fleiss' kappa |
-| `scripts/dimension_human.py` | agreement between the author's check and the model majority |
+| `scripts/dimension_human.py` | agreement of the author with the model majority and with the second coder |

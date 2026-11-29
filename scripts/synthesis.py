@@ -452,28 +452,36 @@ def dimensions() -> None:
     put("HumRatioMin", pct(min(ratio))); put("HumRatioMax", pct(max(ratio)))
     for k, nm in (("CL", "Cl"), ("DL", "Dl")):
         put(f"Hum{nm}Author", str(hu["codes"][k]["author_y"])); put(f"Hum{nm}Models", str(hu["codes"][k]["models_y"]))
+    co = hu["coders"]
+    put("HumTwoSwKappa", pct(co["codes"]["SW"]["kappa"], 2)); put("HumTwoAnyKappa", pct(co["any_dimension"]["kappa"], 2))
+    k2 = [e["kappa"] for e in co["software"].values()]
+    put("HumTwoDimKappaMin", pct(min(k2), 2)); put("HumTwoDimKappaMax", pct(max(k2), 2))
+    put("HumTwoCodes", str(co["dimension_codes"]["second"])); put("HumTwoCodesBoth", str(co["dimension_codes"]["both"]))
+    put("HumTwoSw", str(co["codes"]["SW"]["second_y"])); put("HumTwoAny", str(co["any_dimension"]["second_y"]))
+    put("HumTwoCl", str(co["codes"]["CL"]["second_y"])); put("HumTwoDl", str(co["codes"]["DL"]["second_y"]))
+    put("HumTwoMe", str(co["codes"]["ME"]["second_y"])); put("HumTwoSwFiles", str(co["software_files"]))
     put("HumMeAuthor", str(hu["codes"]["ME"]["author_y"])); put("HumMeModels", str(hu["codes"]["ME"]["models_y"]))
     BS = "\\"
     end = " " + BS + BS
     p100 = lambda v: pct(100 * v) + BS + "%"
     texts = {json.loads(l)["id"]: json.loads(l)["text"] for l in open("dimensions/final/items.jsonl")}
     ks = d["software_kappa"]
-    rows = [BS + "begin{tabular}{@{}p{0.55" + BS + "columnwidth}rrrr@{}}", BS + "toprule",
-            "Dimension (source): what the instruction does; example & Skills & Context & $" + BS + "kappa_m$ & $" + BS + "kappa_a$" + end, BS + "midrule"]
+    rows = [BS + "begin{tabular}{@{}p{0.49" + BS + "columnwidth}rrrrr@{}}", BS + "toprule",
+            "Dimension (source): what the instruction does; example & Skills & Context & $" + BS + "kappa_m$ & $" + BS + "kappa_a$ & $" + BS + "kappa_h$" + end, BS + "midrule"]
     for code, label, origin, gloss, example, item in DIMENSIONS:
         assert example in texts[item], (code, item)  # the example is verbatim from a coded file
         m = {g: sw[g]["codes"][code]["p"] for g in ("skills", "context")}
         quote = tex(example).replace("`", "")
-        rows.append(f"{label} ({origin}): {gloss}; " + BS + f"emph{{``{quote}''}} & {p100(m['skills'])} & {p100(m['context'])} & {pct(ks[code], 2)} & {pct(hu['software'][code]['kappa'], 2)}" + end)
+        rows.append(f"{label} ({origin}): {gloss}; " + BS + f"emph{{``{quote}''}} & {p100(m['skills'])} & {p100(m['context'])} & {pct(ks[code], 2)} & {pct(hu['software'][code]['kappa'], 2)} & {pct(hu['coders']['software'][code]['kappa'], 2)}" + end)
     al = d["all_sampled"]
     rows += [BS + "midrule",
-             f"Any of the six & {p100(sw['skills']['any_dimension']['p'])} & {p100(sw['context']['any_dimension']['p'])} & & {pct(hu['any_dimension']['kappa'], 2)}$^{{*}}$" + end,
+             f"Any of the six & {p100(sw['skills']['any_dimension']['p'])} & {p100(sw['context']['any_dimension']['p'])} & & {pct(hu['any_dimension']['kappa'], 2)}$^{{*}}$ & {pct(hu['coders']['any_dimension']['kappa'], 2)}$^{{*}}$" + end,
              BS + "midrule",
-             BS + "multicolumn{5}{@{}l}{" + BS + "emph{Of all sampled files}}" + end,
-             f"About software development & {p100(c['SW']['majority']['skills']['p'])} & {p100(c['SW']['majority']['context']['p'])} & {pct(c['SW']['fleiss'], 2)} & {pct(hu['codes']['SW']['kappa'], 2)}$^{{*}}$" + end,
-             f"Mentions measuring the work, in any words & {p100(c['ME']['majority']['skills']['p'])} & {p100(c['ME']['majority']['context']['p'])} & {pct(c['ME']['fleiss'], 2)} &" + end,
+             BS + "multicolumn{6}{@{}l}{" + BS + "emph{Of all sampled files}}" + end,
+             f"About software development & {p100(c['SW']['majority']['skills']['p'])} & {p100(c['SW']['majority']['context']['p'])} & {pct(c['SW']['fleiss'], 2)} & {pct(hu['codes']['SW']['kappa'], 2)}$^{{*}}$ & {pct(hu['coders']['codes']['SW']['kappa'], 2)}$^{{*}}$" + end,
+             f"Mentions measuring the work, in any words & {p100(c['ME']['majority']['skills']['p'])} & {p100(c['ME']['majority']['context']['p'])} & {pct(c['ME']['fleiss'], 2)} & &" + end,
              BS + "bottomrule",
-             BS + "multicolumn{5}{@{}p{0.97" + BS + "columnwidth}@{}}{$" + BS + "kappa_m$: Fleiss, three models. $" + BS + "kappa_a$: Cohen, one author and the model majority, on the " + str(hu["software_files"]) + " checked files both judge to be about software ($^{*}$ on all " + str(hu["n"]) + " checked files).}" + end,
+             BS + "multicolumn{6}{@{}p{0.97" + BS + "columnwidth}@{}}{$" + BS + "kappa_m$: Fleiss, three models. Cohen on the checked files: $" + BS + "kappa_a$, the author and the model majority; $" + BS + "kappa_h$, the author and the second coder; each on the " + str(hu["software_files"]) + " files that both sides judge to be about software ($^{*}$ on all " + str(hu["n"]) + ").}" + end,
              BS + "end{tabular}"]
     open(os.path.join(REPO, "paper", "tab_dimensions.tex"), "w").write("\n".join(rows) + "\n")
 

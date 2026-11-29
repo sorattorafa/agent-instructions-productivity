@@ -108,11 +108,11 @@ Run one heavy step at a time.
 | 10 | `scripts/phrases.py` | typical 2–3 word phrases per topic (support for topic labels) | `data/topics/phrases_by_topic.csv`, `coverage_top100.csv` |
 | 11 | `scripts/heldout_sample.py skills\|context` | downloads a disjoint SHA-prefix sample the model did not see | `data/<corpus>/heldout/` |
 | 12 | `scripts/heldout_validation.py` | projects the held-out sample on the fitted topics and compares shares and phrases | `data/topics/heldout/` |
-| 13 | `scripts/productivity.py` | RQ1 and RQ2: texts that name a framework or a metric, per corpus, framework, dimension and file type | `data/productivity/productivity.csv`, `productivity_by_target.csv` |
+| 13 | `scripts/productivity.py` | RQ3: texts that name a framework or a metric, per corpus, framework, dimension and file type | `data/productivity/productivity.csv`, `productivity_by_target.csv` |
 | 15 | `scripts/statistical_tests.py` | rate ratios, chi-square with Cramér's V, Wilson intervals | `data/statistics/summary.json` |
 | 16 | `scripts/languages.py download\|detect` | language of the texts that mention measurement, against a random sample of each corpus | `data/languages/` |
 | 17 | `scripts/synthesis.py` | writes every number and both tables of the paper | `paper/numbers.tex`, `tab_corpus.tex`, `tab_topics.tex` |
-| 18 | `scripts/figures.py` | draws the two figures of the paper from the same outputs | `paper/fig/fig_dataset.pdf`, `fig_productivity.pdf` |
+| 18 | `scripts/figures.py` | draws figures from the same outputs (the paper no longer includes them) | `paper/fig/fig_dataset.pdf`, `fig_productivity.pdf` |
 
 ## What is in `data/`
 
@@ -161,7 +161,8 @@ A codebook of eight codes, drawn from DevEx, SPACE and DORA, was applied by
 three language models to 2,000 sampled files. The codebook, the items, the
 labels of each model and the agreement are in `dimensions/` (see its
 `README.md`); `scripts/dimension_items.py`, `dimension_rater.py` and
-`dimension_agreement.py` produce them.
+`dimension_agreement.py` produce them. Two people coded 120 of the files
+as a check; `scripts/dimension_human.py` compares them (`dimensions/human/`).
 
 ## Validation by model raters
 
