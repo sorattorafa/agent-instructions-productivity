@@ -1,0 +1,301 @@
+n,task,item,answer,role
+1,practice match,role:1049,n,d
+2,practice match,role:1086,y,i
+3,practice match,role:417,y,i
+4,practice match,role:1159,y,d
+5,practice match,role:98,y,d
+6,practice match,role:1446,y,i
+7,practice match,role:1017,y,i
+8,practice match,role:177,y,i
+9,practice match,role:1266,y,i
+10,practice match,role:998,y,f
+11,practice match,role:818,n,d
+12,practice match,role:799,y,d
+13,practice match,role:1177,y,d
+14,practice match,role:619,y,i
+15,practice match,role:89,y,i
+16,practice match,role:426,y,i
+17,practice match,role:1478,y,i
+18,practice match,role:306,y,i
+19,practice match,role:1358,y,d
+20,practice match,role:846,y,f
+21,practice match,role:477,y,d
+22,practice match,role:217,y,i
+23,practice match,role:237,y,i
+24,practice match,role:218,y,i
+25,practice match,role:499,y,i
+26,practice match,role:577,y,i
+27,practice match,role:29,y,d
+28,practice match,role:458,y,i
+29,practice match,role:966,y,i
+30,practice match,role:597,y,i
+31,practice match,role:1146,y,i
+32,practice match,role:777,y,i
+33,practice match,role:578,y,i
+34,practice match,role:1297,y,i
+35,practice match,role:1529,y,f
+36,practice match,role:629,y,d
+37,practice match,role:38,y,d
+38,practice match,role:1099,y,d
+39,practice match,role:1497,y,d
+40,practice match,role:1557,y,i
+41,practice match,role:938,y,i
+42,practice match,role:666,y,d
+43,practice match,role:1257,y,i
+44,practice match,role:186,y,i
+45,practice match,role:1377,y,d
+46,practice match,role:1077,y,i
+47,practice match,role:66,y,i
+48,practice match,role:897,y,i
+49,practice match,role:919,y,f
+50,practice match,role:1418,y,d
+51,practice match,role:1289,y,f
+52,practice match,role:357,n,d
+53,practice match,role:809,y,d
+54,practice match,role:957,y,i
+55,practice match,role:1169,y,i
+56,practice match,role:319,y,d
+57,practice match,role:1357,y,d
+58,practice match,role:559,y,i
+59,practice match,role:199,y,i
+60,practice match,role:1298,y,i
+61,practice match,role:57,y,d
+62,practice match,role:158,y,i
+63,practice match,role:637,y,i
+64,practice match,role:1118,y,i
+65,practice match,role:486,y,i
+66,practice match,role:269,y,d
+67,practice match,role:259,y,d
+68,practice match,role:126,y,i
+69,practice match,role:786,y,d
+70,practice match,role:1386,y,i
+71,practice match,role:209,y,i
+72,practice match,role:398,y,i
+73,practice match,role:878,y,d
+74,practice match,role:397,y,f
+75,practice match,role:366,y,i
+76,practice match,role:457,y,d
+77,practice match,role:149,y,i
+78,practice match,role:139,y,i
+79,practice match,role:817,y,i
+80,practice match,role:1317,y,i
+81,practice match,role:19,n,d
+82,practice match,role:329,y,d
+83,practice match,role:1279,y,i
+84,practice match,role:246,y,i
+85,practice match,role:906,y,i
+86,practice match,role:1326,y,d
+87,practice match,role:726,y,i
+88,practice match,role:679,y,i
+89,practice match,role:698,y,i
+90,practice match,role:338,y,d
+91,practice match,role:37,y,i
+92,practice match,role:859,y,i
+93,practice match,role:1026,y,d
+94,practice match,role:1506,y,d
+95,practice match,role:1459,y,i
+96,practice match,role:97,y,i
+97,practice match,role:1339,y,d
+98,practice match,role:1437,y,i
+99,practice match,role:569,y,d
+100,practice match,role:1417,y,i
+101,practice match,role:6,n,d
+102,practice match,role:1178,y,i
+103,practice match,role:449,y,i
+104,practice match,role:1109,y,i
+105,practice match,role:757,y,i
+106,practice match,role:1477,y,f
+107,practice match,role:157,y,i
+108,practice match,role:697,y,d
+109,practice match,role:537,y,d
+110,practice match,role:277,y,d
+111,practice match,role:1039,y,d
+112,practice match,role:997,y,i
+113,practice match,role:278,y,i
+114,practice match,role:1197,y,i
+115,practice match,role:1238,y,d
+116,practice match,role:1057,y,d
+117,practice match,role:1058,y,i
+118,practice match,role:717,y,i
+119,practice match,role:379,y,d
+120,practice match,role:1117,y,i
+121,practice match,role:389,y,i
+122,practice match,role:989,y,d
+123,practice match,role:657,y,d
+124,practice match,role:1399,y,i
+125,practice match,role:979,y,d
+126,practice match,role:1229,y,i
+127,practice match,role:79,y,i
+128,practice match,role:1519,y,f
+129,practice match,role:937,y,i
+130,practice match,role:546,y,i
+131,practice match,role:518,y,d
+132,practice match,role:1537,y,f
+133,practice match,role:837,y,d
+134,practice match,role:1538,y,i
+135,practice match,role:606,y,i
+136,practice match,role:749,y,i
+137,practice match,role:509,y,d
+138,practice match,role:337,y,i
+139,practice match,role:1206,y,i
+140,practice match,role:517,y,d
+141,practice match,role:877,y,d
+142,practice match,role:638,y,i
+143,practice match,role:1349,y,f
+144,practice match,role:739,y,i
+145,practice match,role:689,y,i
+146,practice match,role:869,y,d
+147,practice match,role:929,y,i
+148,practice match,role:439,y,i
+149,practice match,role:297,y,i
+150,practice match,role:1219,y,d
+151,practice match,role:1237,y,d
+152,practice match,role:1409,y,i
+153,practice match,role:117,y,i
+154,practice match,role:758,y,i
+155,practice match,role:1469,y,i
+156,practice match,role:1137,y,d
+157,practice no match,r1:492,n,
+158,practice no match,r1:252,n,
+159,practice no match,r1:307,n,
+160,practice no match,r1:147,n,
+161,practice no match,r1:67,n,
+162,practice no match,r1:6,n,
+163,practice no match,r1:420,n,
+164,practice no match,r1:292,n,
+165,practice no match,r1:380,n,
+166,practice no match,r1:366,n,
+167,practice no match,r1:486,n,
+168,practice no match,r1:532,n,
+169,practice no match,r1:446,n,
+170,practice no match,r1:427,n,
+171,practice no match,r1:60,n,
+172,practice no match,r1:27,n,
+173,practice no match,r1:126,n,
+174,practice no match,r1:187,n,
+175,practice no match,r1:100,n,
+176,practice no match,r1:172,n,
+177,practice no match,r1:526,n,
+178,practice no match,r1:507,n,
+179,practice no match,r1:227,n,
+180,practice no match,r1:332,n,
+181,practice no match,r1:340,n,
+182,practice no match,r1:547,n,
+183,practice no match,r1:12,n,
+184,practice no match,r1:412,n,
+185,practice no match,r1:212,n,
+186,practice no match,r1:220,n,
+187,practice no match,r1:452,n,
+188,practice no match,r1:260,n,
+189,practice no match,r1:52,n,
+190,practice no match,r1:300,n,
+191,practice no match,r1:132,n,
+192,practice no match,r1:467,n,
+193,practice no match,r1:246,n,
+194,practice no match,r1:86,n,
+195,practice no match,r1:500,n,
+196,practice no match,r1:166,n,
+197,practice no match,r1:347,n,
+198,practice no match,r1:540,n,
+199,practice no match,r1:180,n,
+200,practice no match,r1:20,n,
+201,practice no match,r1:267,n,
+202,practice no match,r1:92,n,
+203,practice no match,r1:406,n,
+204,practice no match,r1:140,n,
+205,practice no match,r1:107,n,
+206,practice no match,r1:387,n,
+207,practice no match,r1:206,n,
+208,practice no match,r1:46,n,
+209,practice no match,r1:326,n,
+210,practice no match,r1:460,n,
+211,practice no match,r1:372,n,
+212,practice no match,r1:286,n,
+213,framework or metric match,p3:568,y,
+214,framework or metric match,p3:998,y,
+215,framework or metric match,p3:2861,y,
+216,framework or metric match,p3:2491,y,
+217,framework or metric match,p3:1101,y,
+218,framework or metric match,p3:1987,y,
+219,framework or metric match,p3:2751,y,
+220,framework or metric match,p3:642,y,
+221,framework or metric match,p3:718,n,
+222,framework or metric match,p3:2379,y,
+223,framework or metric match,p3:3086,y,
+224,framework or metric match,p3:2567,y,
+225,framework or metric match,p3:1794,y,
+226,framework or metric match,p3:507,y,
+227,framework or metric match,p3:876,y,
+228,framework or metric match,p3:1024,y,
+229,framework or metric match,p3:1605,y,
+230,framework or metric match,p3:1578,y,
+231,framework or metric match,p3:1256,y,
+232,framework or metric match,p3:744,y,
+233,framework or metric match,p3:891,y,
+234,framework or metric match,p3:1795,y,
+235,framework or metric match,p3:76,y,
+236,framework or metric match,p3:420,y,
+237,framework or metric match,p3:1111,y,
+238,framework or metric match,p3:91,y,
+239,framework or metric match,p3:2310,y,
+240,framework or metric match,p3:3129,y,
+241,framework or metric match,p3:799,y,
+242,framework or metric match,p3:766,y,
+243,framework or metric match,p3:716,y,
+244,framework or metric match,p3:3093,y,
+245,framework or metric match,p3:721,y,
+246,framework or metric match,p3:1844,n,
+247,framework or metric match,p3:537,y,
+248,framework or metric match,p3:2614,y,
+249,framework or metric match,p3:3057,y,
+250,framework or metric match,p3:972,y,
+251,framework or metric match,p3:679,y,
+252,framework or metric match,p3:918,y,
+253,framework or metric match,p3:190,n,
+254,framework or metric match,p3:1774,y,
+255,framework or metric match,p3:1103,y,
+256,framework or metric match,p3:1154,y,
+257,framework or metric match,p3:1142,y,
+258,framework or metric match,p3:2566,y,
+259,framework or metric match,p3:1118,y,
+260,framework or metric match,p3:2895,y,
+261,framework or metric match,p3:1026,y,
+262,framework or metric match,p3:1324,y,
+263,framework or metric match,p3:1054,y,
+264,framework or metric match,p3:682,y,
+265,framework or metric match,p3:1818,y,
+266,framework or metric match,p3:328,n,
+267,framework or metric match,p3:2518,y,
+268,framework or metric match,p3:1684,y,
+269,framework or metric match,p3:787,y,
+270,framework or metric match,p3:914,y,
+271,framework or metric match,p3:2989,y,
+272,framework or metric match,p3:3088,y,
+273,framework no match,r3:259,n,
+274,framework no match,r3:791,n,
+275,framework no match,r3:799,n,
+276,framework no match,r3:465,n,
+277,framework no match,r3:392,n,
+278,framework no match,r3:460,n,
+279,framework no match,r3:85,n,
+280,framework no match,r3:687,n,
+281,framework no match,r3:919,n,
+282,framework no match,r3:399,n,
+283,framework no match,r3:865,n,
+284,framework no match,r3:519,n,
+285,framework no match,r3:321,n,
+286,framework no match,r3:721,n,
+287,framework no match,r3:185,n,
+288,framework no match,r3:792,n,
+289,framework no match,r3:287,n,
+290,framework no match,r3:420,n,
+291,framework no match,r3:820,n,
+292,framework no match,r3:391,n,
+293,framework no match,r3:879,n,
+294,framework no match,r3:684,n,
+295,framework no match,r3:388,n,
+296,framework no match,r3:479,n,
+297,framework no match,r3:860,n,
+298,framework no match,r3:659,n,
+299,framework no match,r3:284,n,
+300,framework no match,r3:788,n,

@@ -1,0 +1,129 @@
+{
+ "practices": {
+  "items": 154,
+  "author_y": 148,
+  "models_y": 149,
+  "same": 143,
+  "pct_same": 92.85714285714286,
+  "kappa": -0.03671970624234968
+ },
+ "practices_reread": {
+  "items": 11,
+  "changed": 9,
+  "after_items": 154,
+  "after_author_y": 151,
+  "after_models_y": 149,
+  "after_same": 152,
+  "after_pct_same": 98.7012987012987,
+  "after_kappa": 0.7437603993344415
+ },
+ "frameworks": {
+  "items": 60,
+  "author_y": 57,
+  "models_y": 59,
+  "same": 58,
+  "pct_same": 96.66666666666667,
+  "kappa": 0.4871794871794877
+ },
+ "role": {
+  "items": 154,
+  "author_y": 145,
+  "models_y": 89,
+  "same": 98,
+  "pct_same": 63.63636363636363,
+  "kappa": 0.15665949540387225,
+  "author": {
+   "i": 143,
+   "d": 9,
+   "f": 2
+  }
+ },
+ "calibration_items": 2,
+ "second": {
+  "practices": {
+   "items": 154,
+   "author_y": 150,
+   "models_y": 149,
+   "same": 153,
+   "pct_same": 99.35064935064936,
+   "kappa": 0.8855869242199119
+  },
+  "frameworks": {
+   "items": 60,
+   "author_y": 56,
+   "models_y": 59,
+   "same": 57,
+   "pct_same": 95.0,
+   "kappa": 0.3835616438356169
+  },
+  "practices_coders": {
+   "items": 154,
+   "author_y": 148,
+   "models_y": 150,
+   "same": 144,
+   "pct_same": 93.5064935064935,
+   "kappa": -0.03217158176943591
+  },
+  "practices_coders_reread": {
+   "items": 154,
+   "author_y": 151,
+   "models_y": 150,
+   "same": 153,
+   "pct_same": 99.35064935064936,
+   "kappa": 0.8538899430740046
+  },
+  "frameworks_coders": {
+   "items": 60,
+   "author_y": 57,
+   "models_y": 56,
+   "same": 59,
+   "pct_same": 98.33333333333333,
+   "kappa": 0.8484848484848482
+  },
+  "role": {
+   "items": 154,
+   "author_y": 101,
+   "models_y": 89,
+   "same": 134,
+   "pct_same": 87.01298701298701,
+   "kappa": 0.7269987590852685
+  },
+  "role_coders": {
+   "items": 154,
+   "author_y": 145,
+   "models_y": 101,
+   "same": 106,
+   "pct_same": 68.83116883116884,
+   "kappa": 0.13986502210844756
+  },
+  "no_match": {
+   "items": 56,
+   "author_y": 0,
+   "models_y": 1,
+   "same": 55,
+   "pct_same": 98.21428571428571,
+   "kappa": 0.0
+  },
+  "no_match_frameworks": {
+   "items": 28,
+   "author_y": 0,
+   "models_y": 1,
+   "same": 27,
+   "pct_same": 96.42857142857143,
+   "kappa": 0.0
+  },
+  "checks": {
+   "items": 48,
+   "author_y": 46,
+   "models_y": 46,
+   "same": 48,
+   "pct_same": 100.0,
+   "kappa": 1.0
+  },
+  "role_second": {
+   "i": 91,
+   "d": 53,
+   "f": 10
+  }
+ }
+}

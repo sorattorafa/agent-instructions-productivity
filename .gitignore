@@ -39,3 +39,29 @@ dimensions/*/chunks/
 resumo-resultados.txt
 paper/fig/fig_contrast.pdf
 data/languages/
+
+# copy of the paper sources for Overleaf (withheld during double-blind review)
+overleaf/
+overleaf.zip
+validation/practices/chunks/
+validation/practices/round2/chunks/
+validation/practices/role/chunks/
+validation/practices/recall2/chunks/
+paper/paper_trial.*
+validation/llm/purpose/chunks/
+
+# full texts of the files that name a framework or metric (regenerable: framework_content.py fetch)
+data/productivity/matched_texts/
+
+# large and regenerable: per-file flags of the census, copy of GitSkills metadata
+data/practices/census_context/
+data/practices/census_skills/
+data/gitskills/
+# unmasked snippets drawn for the raters (the masked items are in validation/practices/)
+data/practices/snippets.csv
+data/practices/round1/
+# local copies of the paper sources
+overleaf*/
+# tables that the paper no longer uses
+paper/tab_ladder.tex
+paper/tab_repos.tex

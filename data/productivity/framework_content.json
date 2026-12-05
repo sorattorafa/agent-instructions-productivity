@@ -1,0 +1,333 @@
+{
+ "files": 2081,
+ "by_corpus": {
+  "skills": 1445,
+  "context": 636
+ },
+ "frameworks": {
+  "DORA": {
+   "skills": 956,
+   "context": 459,
+   "files": 1415,
+   "pct": 67.9961556943777,
+   "target_pct": 16.96113074204947,
+   "measure_pct": 23.604240282685513
+  },
+  "Accelerate": {
+   "skills": 139,
+   "context": 33,
+   "files": 172,
+   "pct": 8.26525708793849,
+   "target_pct": 23.837209302325583,
+   "measure_pct": 30.813953488372093
+  },
+  "SPACE": {
+   "skills": 69,
+   "context": 22,
+   "files": 91,
+   "pct": 4.372897645362807,
+   "target_pct": 20.87912087912088,
+   "measure_pct": 41.75824175824176
+  },
+  "Team Topologies": {
+   "skills": 66,
+   "context": 13,
+   "files": 79,
+   "pct": 3.7962518020182605,
+   "target_pct": 32.91139240506329,
+   "measure_pct": 15.189873417721518
+  },
+  "value stream": {
+   "skills": 35,
+   "context": 33,
+   "files": 68,
+   "pct": 3.2676597789524267,
+   "target_pct": 32.35294117647059,
+   "measure_pct": 20.58823529411765
+  },
+  "DevEx": {
+   "skills": 47,
+   "context": 17,
+   "files": 64,
+   "pct": 3.075444497837578,
+   "target_pct": 10.9375,
+   "measure_pct": 34.375
+  },
+  "DX Core 4": {
+   "skills": 6,
+   "context": 3,
+   "files": 9,
+   "pct": 0.4324843825084094,
+   "target_pct": 0.0,
+   "measure_pct": 44.44444444444444
+  }
+ },
+ "metrics": {
+  "change failure rate": {
+   "skills": 849,
+   "context": 341,
+   "files": 1190,
+   "pct": 57.184046131667465,
+   "target_pct": 37.142857142857146,
+   "measure_pct": 26.134453781512605
+  },
+  "deployment frequency": {
+   "skills": 830,
+   "context": 321,
+   "files": 1151,
+   "pct": 55.309947140797696,
+   "target_pct": 35.36055603822763,
+   "measure_pct": 27.36750651607298
+  },
+  "lead time": {
+   "skills": 806,
+   "context": 333,
+   "files": 1139,
+   "pct": 54.733301297453146,
+   "target_pct": 36.523266022827045,
+   "measure_pct": 25.46093064091308
+  },
+  "time to restore": {
+   "skills": 785,
+   "context": 325,
+   "files": 1110,
+   "pct": 53.33974050937049,
+   "target_pct": 36.666666666666664,
+   "measure_pct": 25.585585585585587
+  },
+  "code coverage": {
+   "skills": 365,
+   "context": 141,
+   "files": 506,
+   "pct": 24.31523306102835,
+   "target_pct": 41.69960474308301,
+   "measure_pct": 15.019762845849803
+  },
+  "velocity": {
+   "skills": 101,
+   "context": 44,
+   "files": 145,
+   "pct": 6.967803940413263,
+   "target_pct": 31.724137931034484,
+   "measure_pct": 46.89655172413793
+  },
+  "service level objective": {
+   "skills": 240,
+   "context": 100,
+   "files": 340,
+   "pct": 16.338298894762133,
+   "target_pct": 19.705882352941178,
+   "measure_pct": 22.941176470588236
+  },
+  "cycle time": {
+   "skills": 153,
+   "context": 58,
+   "files": 211,
+   "pct": 10.139356078808266,
+   "target_pct": 7.109004739336493,
+   "measure_pct": 64.92890995260663
+  },
+  "review or merge time": {
+   "skills": 122,
+   "context": 44,
+   "files": 166,
+   "pct": 7.9769341662662185,
+   "target_pct": 7.228915662650603,
+   "measure_pct": 48.19277108433735
+  },
+  "developer satisfaction": {
+   "skills": 114,
+   "context": 15,
+   "files": 129,
+   "pct": 6.198942815953869,
+   "target_pct": 9.30232558139535,
+   "measure_pct": 44.18604651162791
+  },
+  "cognitive load": {
+   "skills": 81,
+   "context": 24,
+   "files": 105,
+   "pct": 5.045651129264777,
+   "target_pct": 12.380952380952381,
+   "measure_pct": 28.571428571428573
+  },
+  "flow state": {
+   "skills": 40,
+   "context": 11,
+   "files": 51,
+   "pct": 2.45074483421432,
+   "target_pct": 9.803921568627452,
+   "measure_pct": 49.01960784313726
+  }
+ },
+ "values": {
+  "change failure rate": {
+   "files": 391,
+   "top": [
+    [
+     "<5%",
+     202
+    ],
+    [
+     "<15%",
+     69
+    ],
+    [
+     "0-15%",
+     49
+    ],
+    [
+     "0-5%",
+     11
+    ],
+    [
+     "15%",
+     11
+    ],
+    [
+     "8%",
+     10
+    ],
+    [
+     "12%",
+     9
+    ],
+    [
+     "50%",
+     7
+    ]
+   ]
+  },
+  "lead time": {
+   "files": 321,
+   "top": [
+    [
+     "<1hour",
+     153
+    ],
+    [
+     "<1day",
+     115
+    ],
+    [
+     "2day",
+     7
+    ],
+    [
+     "<3day",
+     7
+    ],
+    [
+     "5day",
+     6
+    ],
+    [
+     "3day",
+     6
+    ],
+    [
+     "1week",
+     5
+    ],
+    [
+     "2week",
+     5
+    ]
+   ]
+  },
+  "time to restore": {
+   "files": 356,
+   "top": [
+    [
+     "<1hour",
+     260
+    ],
+    [
+     "<30minute",
+     51
+    ],
+    [
+     "45minute",
+     15
+    ],
+    [
+     "<15minute",
+     11
+    ],
+    [
+     "4hour",
+     6
+    ],
+    [
+     "<1day",
+     6
+    ],
+    [
+     "<4hour",
+     5
+    ],
+    [
+     "3hour",
+     4
+    ]
+   ]
+  },
+  "deployment frequency": {
+   "files": 295,
+   "top": [
+    [
+     "daily",
+     140
+    ],
+    [
+     "weekly",
+     91
+    ],
+    [
+     "on-demand",
+     53
+    ],
+    [
+     "multiple per day",
+     25
+    ],
+    [
+     "monthly",
+     4
+    ],
+    [
+     "onceperweek",
+     1
+    ],
+    [
+     "onceaweek",
+     1
+    ]
+   ]
+  }
+ },
+ "four_keys": {
+  "skills": 666,
+  "context": 263,
+  "files": 929,
+  "pct": 44.64199903892359,
+  "target_pct": 38.85898815931109,
+  "measure_pct": 24.43487621097955
+ },
+ "elite": {
+  "skills": 240,
+  "context": 83,
+  "files": 323,
+  "pct": 15.521383950024028,
+  "target_pct": 21.981424148606813,
+  "measure_pct": 47.98761609907121
+ },
+ "near_copies": {
+  "threshold": 0.8,
+  "groups": 1260,
+  "single": 1091,
+  "dora_pct": 78.17460317460318,
+  "four_pct": 37.38095238095238,
+  "target_pct": 20.317460317460316
+ }
+}

@@ -1,6 +1,7 @@
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-File & Occ. & Distinct & Copies\,\% & Chars & Fw. \\
+File type & Files & Distinct & Copies & Median & Framework \\
+ & found & contents & (\%) & length & per 10,000 \\
 \midrule
 \code{SKILL.md} & 3{,}797{,}117 & 1{,}877{,}981 & 50.5 & 4{,}994 & \FwPermilSkills \\
 \midrule
@@ -19,9 +20,7 @@ File & Occ. & Distinct & Copies\,\% & Chars & Fw. \\
 \code{.clinerules} & 4{,}698 & 3{,}818 & 18.7 & 1{,}921 & 0.0 \\
 \code{CLAUDE.local.md} & 778 & 638 & 18.0 & 984 & 0.0 \\
 \midrule
-All context files & 3{,}235{,}619 & 2{,}802{,}199 & 13.4 & 3{,}202 & \FwPermilCtx \\
+All agent files & 3{,}235{,}619 & 2{,}802{,}199 & 13.4 & 3{,}202 & \FwPermilCtx \\
 \bottomrule
-\multicolumn{6}{@{}l}{Copies: occurrences that repeat an earlier content. Chars: median length.}\\
-\multicolumn{6}{@{}l}{Fw.: distinct contents naming a framework or metric, per 10,000.}\\
-\multicolumn{6}{@{}l}{A content found under two file types counts in both rows.}
+\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{Copies: occurrences that repeat an earlier content. Median length: in characters. Framework: distinct contents that name a framework or metric. A content under two file types counts in both rows.}
 \end{tabular}

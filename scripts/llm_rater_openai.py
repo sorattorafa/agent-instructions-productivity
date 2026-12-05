@@ -20,10 +20,11 @@ import time
 import urllib.error
 import urllib.request
 
-SRC = os.path.join("validation", "llm")
+SRC = os.environ.get("LLM_SRC", os.path.join("validation", "llm"))  # LLM_SRC=validation/practices for the practice indicators
 OUT = os.path.join(SRC, "openai")
 MODEL = "gpt-5.5-2026-04-23"
-BATCH = {"precision": 43, "recall": 10}
+BATCH = {"precision": int(os.environ.get("LLM_BATCH", 43)), "recall": 10}
+ALLOWED = set(os.environ.get("LLM_ANSWERS", "y,n").split(","))  # answers the task admits
 TASK = {"precision": "Do Task 1 (precision) for the items below.", "recall": "Do Task 2 (recall) for the items below."}
 
 
@@ -59,6 +60,8 @@ def main(model: str) -> None:
     os.makedirs(OUT, exist_ok=True)
     prompt = open(os.path.join(SRC, "PROMPT.md")).read()
     for task in ("precision", "recall"):
+        if not os.path.exists(os.path.join(SRC, f"{task}_items.jsonl")):
+            continue
         items = [json.loads(l) for l in open(os.path.join(SRC, f"{task}_items.jsonl"))]
         path = os.path.join(OUT, f"{task}.json")
         done = {r["id"]: r["answer"] for r in json.load(open(path))} if os.path.exists(path) else {}
@@ -69,7 +72,7 @@ def main(model: str) -> None:
                     + "\n".join(json.dumps(i, ensure_ascii=False) for i in group))
             ans = {int(a["id"]): str(a["answer"]).strip().lower()[:1] for a in ask(model, text)}
             ids = {i["id"] for i in group}
-            if set(ans) != ids or not set(ans.values()) <= {"y", "n"}:
+            if set(ans) != ids or not set(ans.values()) <= ALLOWED:
                 sys.exit(f"{task}: answer does not cover the batch (missing {sorted(ids - set(ans))[:5]}); run again")
             done.update(ans)
             json.dump([{"id": i, "answer": done[i]} for i in sorted(done)], open(path, "w"))

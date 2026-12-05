@@ -7,24 +7,42 @@ The study reads two kinds of files that developers write for coding agents:
 
 - **agent skills** (`SKILL.md`), from the public GitSkills dataset
   (`mvaccargiu/gitskills` on the Hugging Face Hub, revision `ebab174`);
-- **context files** (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, and eleven
+- **agent files** (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, and eleven
   other file types), collected for this study with GitHub code search
-  (the collector is in `collector/`).
+  (the collector is in `collector/`). Earlier work calls them *context
+  files*; scripts and data folders keep that name (`context`).
 
 Contributions:
 
-- **A dataset of context files** that complements GitSkills, with its
-  collector, and a characterization of both datasets (how much is copied,
-  where the most copied contents come from, what the files talk about).
-- **An analysis of both datasets**:
-  - **RQ1** — What work do skills and context files instruct agents to do?
-  - **RQ2** — Which practices of productive development do their
-    instructions prescribe?
-  - **RQ3** — How often do the files mention measuring that work, and in
-    what form?
+- **A dataset of agent files** that complements GitSkills, with its
+  collector.
+- **An analysis of every distinct file of both datasets**:
+  - **RQ1** — Which delivery practices and which delivery metrics do agent
+    skills and agent files name?
+  - **RQ2** — Which projects name the checks and the metrics?
+  - **RQ3** — When skills and agent files name delivery metrics, with what
+    values and for what purpose?
 
 Every number in the paper is a LaTeX macro written by `scripts/synthesis.py`
 from the files in `data/`; nothing is typed by hand.
+
+## Analyses of the paper
+
+| Script | What it does | Output |
+|---|---|---|
+| `scripts/practices.py` | the 13 practice indicators over every distinct file (`census_context`, `census_skills`) | `data/practices/` |
+| `scripts/practice_items.py`, `practice_agreement.py`, `practice_roles.py` | samples for the raters and agreement of the three models | `validation/practices/` |
+| `scripts/practice_human.py` | the author and the second coder against the model majority | `validation/practices/human/summary.json` |
+| `scripts/practice_repos.py` | RQ2: repositories, regressions, both artifacts, repositories that name a metric | `data/practices/repos_summary.json` |
+| `scripts/productivity.py`, `framework_content.py` | files that name a framework or metric; which ones, values, near-copy groups | `data/productivity/` |
+| `scripts/purpose_agreement.py`, `purpose_human.py` | RQ3: purpose labels of the three models and of a PhD student | `validation/llm/purpose/` |
+| `scripts/figure_checks.py` | Fig. 1 | `paper/fig_checks.pdf` |
+| `scripts/synthesis.py` | every number and table of the paper | `paper/numbers.tex`, `paper/tab_*.tex` |
+
+The per-file flags of the census (`data/practices/census_*/`) and the copy of
+the GitSkills metadata (`data/gitskills/`) are large and regenerable, so they
+are not tracked. Sections below that mention topics or dimensions describe
+earlier analyses kept for the record.
 
 ## Repository layout
 
@@ -32,9 +50,10 @@ from the files in `data/`; nothing is typed by hand.
 scripts/      analysis pipeline (Python)
 collector/    GitHub collector for the context files
 data/         pipeline outputs (small files tracked; large intermediates regenerable)
-dimensions/   RQ2: codebook, coded files, labels of three models and of two people
-validation/   RQ3: labels of three models for the pattern matches
-paper/        generated numbers and tables (numbers.tex, tab_corpus.tex, tab_dimensions.tex);
+validation/   labels of three language models and of the human coders
+              (practices/: RQ1 and RQ2; llm/: metric matches; llm/purpose/: RQ3)
+dimensions/   an earlier analysis that the paper no longer uses
+paper/        generated numbers, tables and figure (numbers.tex, tab_*.tex, fig_checks.pdf);
               the paper source is withheld during review
 run_pipeline.sh   runs the steps in order
 requirements.txt  versions used for the results in the paper
