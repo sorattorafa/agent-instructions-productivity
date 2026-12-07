@@ -4,19 +4,19 @@ c0b5141f20507fc7071a05fbd374db8e4dd55110,feeds,,
 12629eacba80d0da329471115ad576e0c877c697,track,,
 1180bebcf3047974a229ea5cc1b014bdb03b584d,other,,
 d8c00502f4b06004c6771641263ae0685f8377fe,track,,
-3058bab7208bda5879faa7e439168c90fcb7c136,direction,,O critério é reduzir o lead time. A regra também pede acompanhar a tendência.
-25634b5ee5ec40c5ce897a4b2f2388d19553c61c,value,own,O conjunto mistura deploy diário com limites de quatro horas e 10%. Considerei esses últimos como metas próprias.
-9c5f0d07b9e67bc0cf22ca66f9b2d113bb5e1f9a,value,tier,O limite de 15% coincide com a faixa de referência. “Monthly” é a frequência da medição.
-6f25b46550648be131a3c6af6887c693c420307c,track,,O arquivo pede atualizar a nota com as métricas. O trecho não diz se a nota entra no cálculo.
-c2867c1bddd30e035256ca31dc2eea283fcdd825,track,,"A coluna B indica CLAUDE.md, mas o link termina em copilot-instructions.md. O acompanhamento é implícito."
+3058bab7208bda5879faa7e439168c90fcb7c136,direction,,The criterion is to reduce lead time. The rule also asks to track the trend.
+25634b5ee5ec40c5ce897a4b2f2388d19553c61c,value,own,The set mixes daily deploys with limits of four hours and 10%. I took the latter as targets of the project's own.
+9c5f0d07b9e67bc0cf22ca66f9b2d113bb5e1f9a,value,tier,"The 15% limit matches the reference tier. ""Monthly"" is how often it is measured."
+6f25b46550648be131a3c6af6887c693c420307c,track,,The file asks to update the note with the metrics. The excerpt does not say whether the note feeds the calculation.
+c2867c1bddd30e035256ca31dc2eea283fcdd825,track,,"Column B says CLAUDE.md, but the link ends in copilot-instructions.md. Tracking is implicit."
 61e418bdcfbd828d758eb2cc7ce9b228dd837b97,track,,
 08516e4e2430883a91f082ceb15095f06304f53d,track,,
-cab19134e8f8ed77cdf489a679a4bb759060a032,other,,O impacto descrito é o do FlakeGuard nos pipelines que usam a ferramenta.
+cab19134e8f8ed77cdf489a679a4bb759060a032,other,,The impact described is that of FlakeGuard on the pipelines that use the tool.
 5a95f44fc58e109efe164825a74ae19b975983a3,value,tier,
 a2dfdd09d44fb26361ce1328d69ec1423d4fdf49,value,own,
 0e2b3e0d27df173faf7dd58633ce2ae8ddbdeb07,other,,
-e4bd300e623db9c1a1c2fc721a7ab58c6a1631be,other,,Os limites pertencem ao perfil DevOps instalado por outras equipes. A adoção pelo próprio catálogo não está explícita.
-6f7801c0d77dc6be4ec663a32cf90643e38628b4,other,,A queda de 30 para 5 minutos aparece como exemplo de redação para o agente.
+e4bd300e623db9c1a1c2fc721a7ab58c6a1631be,other,,The limits belong to the DevOps profile installed by other teams. Adoption by the catalogue itself is not explicit.
+6f7801c0d77dc6be4ec663a32cf90643e38628b4,other,,The drop from 30 to 5 minutes appears as a writing example for the agent.
 c479e88e210b7f89115c9922a4b910f123cde825,value,own,
 cfbf520d5363dcb9bc7ce5d84b4da47e8c8a2f94,other,,
 c1c167c1c3c8396c64d360704e42818387bc27dd,track,,
@@ -25,10 +25,10 @@ c1c167c1c3c8396c64d360704e42818387bc27dd,track,,
 8b2df928610aaf5e55a77d3aa65386021f6a7283,other,,
 1409bca0669d3b832046fdfe69c25f59ae09bd21,track,,
 5859dbbee31344dc1ee4745c73efd7c612a20948,track,,
-cdcfd8a79f56ecb7e61876b482fb92f8ccffde2b,feeds,,O registro do evento é automático e fornece os dados de cada deploy ao cálculo posterior.
+cdcfd8a79f56ecb7e61876b482fb92f8ccffde2b,feeds,,The event is recorded automatically and supplies the data of each deploy to the later calculation.
 ed2b033e09acaa2eaa56945b26003f6084d03d63,direction,,
 91c26993d7973ac140253f27816c8342fa0b9a0e,feeds,,
 888cd1e9393aed5101cb90704cdd4392076357d2,other,,
 e528130cf816497f5bbee61a7e4e225a418bb85a,other,,
-1c1de56fa8bb7fbb0d6da98a8e1f6fa948f2fa80,value,tier,Classifiquei pelos limites das métricas de entrega. Cobertura e disponibilidade têm metas separadas.
+1c1de56fa8bb7fbb0d6da98a8e1f6fa948f2fa80,value,tier,Classified by the limits of the delivery metrics. Coverage and availability have separate targets.
 d8888b2708a02cb411301a453e526266e106c0a6,feeds,,
