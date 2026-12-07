@@ -430,7 +430,7 @@ def practices() -> None:
     bt = con.sql(f"""SELECT o.target, count(*) AS n, 100.0 * avg({anyc}::int) AS any_check, 100.0 * avg(test_command::int) AS test
                      FROM (SELECT DISTINCT target, sha FROM 'data/context_occurrences.parquet') o
                      JOIN 'data/practices/census_context/*.parquet' f USING (sha) GROUP BY 1""").df().set_index("target")
-    bt.assign(skills_any_check=cen["skills"]["any_check"]).to_csv("data/practices/by_target_census.csv")
+    bt.assign(skills_any_check=cen["skills"]["any_check"], skills_test=cen["skills"]["test_command"], skills_n=cen["skills"]["n"]).to_csv("data/practices/by_target_census.csv")
     for target, nm in (("CLAUDE.md", "ClaudeMd"), ("AGENTS.md", "AgentsMd"), ("copilot-instructions.md", "Copilot"),
                        (".cursor/rules", "CursorRules"), (".claude/commands", "Commands"), (".claude/agents", "Subagents")):
         put(f"PracCheck{nm}", pct(bt.loc[target, "any_check"]))
@@ -455,6 +455,10 @@ def practices() -> None:
         est = lambda miss: sh * pr + (100 - sh) * miss / 100
         put(f"PracEstTest{suf}", str(round(est(m["pct"])))); put(f"PracEstTestLo{suf}", str(round(est(m["ci95"][0])))); put(f"PracEstTestHi{suf}", str(round(est(m["ci95"][1]))))
         put(f"PracMissTestN{suf}", str(m["accepted"]))
+        for k2, nm2 in (("lint_command", "Lint"), ("type_check", "Type"), ("build_command", "Build")):  # the same estimate for the other checks
+            m2 = v["missed"][k2][c]; pr2 = v["precision"][k2][c]["pct"] / 100; sh2 = cen[c][k2]
+            e2 = lambda miss: sh2 * pr2 + (100 - sh2) * miss / 100
+            put(f"PracEst{nm2}{suf}", str(round(e2(m2["pct"])))); put(f"PracEst{nm2}Lo{suf}", str(round(e2(m2["ci95"][0])))); put(f"PracEst{nm2}Hi{suf}", str(round(e2(m2["ci95"][1]))))
     # pooled precision per indicator, for the table
     pooled = {k: 100 * sum(e[c]["accepted"] for c in e) / sum(e[c]["items"] for c in e) for k, e in v["precision"].items()}
     label = {"test_command": "Test command", "lint_command": "Lint or format command", "type_check": "Type check",
@@ -497,6 +501,7 @@ def practices() -> None:
         put("HandTwoRoleBothPct", str(round(se["role_coders"]["pct_same"])))
         nm = se["no_match"]; nf = se["no_match_frameworks"]
         put("HandTwoRecItems", str(nm["items"])); put("HandTwoRecSame", str(nm["same"])); put("HandTwoRecFound", str(nm["author_y"])); put("HandTwoRecModels", str(nm["models_y"]))
+        assert nm["author_y"] == 0  # the paper says "in none"
         put("HandTwoRecFwItems", str(nf["items"])); put("HandTwoRecFwFound", str(nf["author_y"])); put("HandTwoRecFwModels", str(nf["models_y"]))
         put("HandTwoNoMatch", str(nm["items"] + nf["items"]))
         put("HandTwoPracSame", str(se["practices"]["same"])); put("HandTwoFwPct", pct(se["frameworks"]["pct_same"]))
@@ -535,6 +540,122 @@ def practices() -> None:
         put(f"OrStars{suf}", pct(o["log_stars"]["or"], 2)); put(f"OrStarsLo{suf}", pct(o["log_stars"]["lo"], 2)); put(f"OrStarsHi{suf}", pct(o["log_stars"]["hi"], 2))
         put(f"StarsZero{suf}", pct(r["by_stars"][c]["0"]["pct"])); put(f"StarsTop{suf}", pct(r["by_stars"][c]["1000+"]["pct"]))
         put(f"StarsTopN{suf}", n(r["by_stars"][c]["1000+"]["n"]))
+    for c, suf in (("skills", "Sk"), ("context", "Ct")):  # repositories that name a metric, with the controls of the regression
+        for key, tag in (("adjusted", "FwAdj"), ("adjusted_other_files", "FwOther")):
+            f = r["framework_repos"][c][key]
+            put(f"{tag}Or{suf}", pct(f["or"], 2)); put(f"{tag}Lo{suf}", pct(f["lo"], 2)); put(f"{tag}Hi{suf}", pct(f["hi"], 2))
+            put(f"{tag}N{suf}", n(f["metric_repos"]))
+    rb = json.load(open("data/readme_baseline/summary.json"))  # READMEs of sampled repositories, same patterns
+    for c, suf in (("skills", "Sk"), ("context", "Ct")):
+        x = rb[c]
+        put(f"ReadmeSample{suf}", n(x["sampled"])); put(f"ReadmeN{suf}", n(x["with_readme"]))
+        put(f"ReadmeY{suf}", n(x["readme"]["y"])); put(f"ReadmePct{suf}", pct(x["readme"]["pct"], 2))
+        put(f"ReadmeArtY{suf}", n(x["artifact_same_repos"]["y"])); put(f"ReadmeArtPct{suf}", pct(x["artifact_same_repos"]["pct"], 2))
+        put(f"ReadmeOnly{suf}", n(x["readme_only"])); put(f"ReadmeArtOnly{suf}", n(x["artifact_only"]))
+    gp = json.load(open("data/productivity/given_practice.json"))  # metric_given_practice.py
+    for c, suf in (("skills", "Sk"), ("context", "Ct")):
+        put(f"GivenPracPct{suf}", pct(gp[c]["any_practice"]["pct"], 2)); put(f"GivenRelPct{suf}", pct(gp[c]["release_deploy"]["pct"], 2))
+        put(f"GivenRelN{suf}", n(gp[c]["release_deploy"]["n"]))
+    gd = json.load(open("data/productivity/given_delivery.json"))  # metric_given_delivery.py
+    for c, suf in (("skills", "Sk"), ("context", "Ct")):
+        for g, tag in (("either", "ObsDel"), ("neither", "NoObsDel")):
+            x = gd[c][g]
+            put(f"{tag}N{suf}", n(x["n"])); put(f"{tag}Y{suf}", n(x["y"])); put(f"{tag}Pct{suf}", pct(x["pct"], 2))
+            put(f"{tag}Lo{suf}", pct(x["lo"], 2)); put(f"{tag}Hi{suf}", pct(x["hi"], 2))
+    mo = json.load(open("data/productivity/metric_owners.json"))  # metric_owners.py
+    put("OwnSharedN", n(mo["metric"]["contents_shared"])); put("OwnReposN", n(mo["metric"]["repos"]))
+    put("OwnReposShared", n(mo["metric"]["repos_shared"])); put("OwnReposSharedPct", pct(mo["metric"]["repos_shared_pct"], 0))
+    put("OwnOtherReposSharedPct", pct(mo["other"]["repos_shared_pct"], 0))
+    dl = json.load(open("data/delivery/summary.json"))  # delivery_proxies.py
+    rows = [BS + "begin{tabular}{@{}lrrr@{}}", BS + "toprule", "Names a check & yes & no & adjusted (95" + BS + "% int.)" + end]
+    mins = lambda h: str(int(round(60 * h)))
+    for c, suf, lab in (("skills", "Sk", "Skills"), ("context", "Ct", "Agent files")):
+        x = dl[c]
+        put(f"DlvN{suf}", n(x["repos"])); put(f"DlvFound{suf}", n(x["found"])); put(f"DlvCheckPct{suf}", pct(x["check_pct"]))
+        for key, nm, dec in (("release", "Rel", 2), ("lead_time", "Lead", 2), ("failure", "Fail", 1), ("release_active", "RelAct", 2),
+                             ("release_stars", "RelStar", 2), ("lead_time_stars", "LeadStar", 2), ("runs_ci", "Ci", 2), ("metric", "Met", 2)):
+            e = x[key]
+            put(f"Dlv{nm}{suf}", pct(e["est"], dec)); put(f"Dlv{nm}Lo{suf}", pct(e["lo"], dec).replace("-", "$-$"))
+            put(f"Dlv{nm}Hi{suf}", pct(e["hi"], dec)); put(f"Dlv{nm}N{suf}", n(e["n"]))
+        put(f"DlvRelYes{suf}", pct(x["release"]["pct_check"])); put(f"DlvRelNo{suf}", pct(x["release"]["pct_none"]))
+        put(f"DlvLeadYes{suf}", mins(x["lead_time"]["median_check"])); put(f"DlvLeadNo{suf}", mins(x["lead_time"]["median_none"]))
+        put(f"DlvFailYes{suf}", pct(x["failure"]["mean_check"])); put(f"DlvFailNo{suf}", pct(x["failure"]["mean_none"]))
+        put(f"DlvCiYes{suf}", pct(x["runs_ci"]["pct_check"])); put(f"DlvCiNo{suf}", pct(x["runs_ci"]["pct_none"]))
+        put(f"DlvMetRel{suf}", pct(x["metric"]["pct_metric"])); put(f"DlvAllRel{suf}", pct(x["metric"]["pct_all"]))
+        g = lambda k: macros[f"Dlv{k}{suf}"]
+        rows += [BS + "midrule", BS + "multicolumn{4}{@{}l}{" + BS + "emph{" + lab + "}}" + end,
+                 f"Release in 12 months (" + BS + f"%) & {g('RelYes')} & {g('RelNo')} & OR {g('Rel')} ({g('RelLo')}--{g('RelHi')})" + end,
+                 f"Median minutes to merge & {g('LeadYes')} & {g('LeadNo')} & $" + BS + f"times${g('Lead')} ({g('LeadLo')}--{g('LeadHi')})" + end,
+                 f"Commits with failed checks (" + BS + f"%) & {g('FailYes')} & {g('FailNo')} & {g('Fail')} pt ({g('FailLo')} to {g('FailHi')})" + end]
+    rows += [BS + "bottomrule",
+             BS + "multicolumn{4}{@{}p{0.97" + BS + "columnwidth}@{}}{Adjusted for stars, files, age, commits and language. Minutes: repositories with 10 or more merged pull requests; failed checks: with 10 or more checked commits.}" + end,
+             BS + "end{tabular}"]
+    open(os.path.join(REPO, "paper", "tab_delivery.tex"), "w").write("\n".join(rows) + "\n")
+    ev = json.load(open("data/delivery/summary_event_120.json"))  # delivery_event.py
+    rows = [BS + "begin{tabular}{@{}lrrr@{}}", BS + "toprule",
+            "Change after adoption & Practice & None & Adjusted difference" + end]
+    sg = lambda v, d: ("+" if v > 0 else "$-$") + pct(abs(v), d)
+    put("EvtWindow", str(ev["skills"]["window"]))
+    for c, suf, lab in (("skills", "Sk", "Skills"), ("context", "Ct", "Agent files")):
+        x = ev[c]
+        put(f"EvtN{suf}", n(x["repos"])); put(f"EvtCheckN{suf}", n(x["check"])); put(f"EvtWithCheckN{suf}", n(x["with_check"])); put(f"EvtOtherN{suf}", n(x["other"])); put(f"EvtNoneN{suf}", n(x["none"])); put(f"EvtSoloPct{suf}", pct(x["one_author_before_pct"], 0))
+        put(f"EvtPre{suf}", pct(x["release_before"]["or"], 2)); put(f"EvtPreLo{suf}", pct(x["release_before"]["lo"], 2)); put(f"EvtPreHi{suf}", pct(x["release_before"]["hi"], 2))
+        for key, nm in (("prs", "Prs"), ("release", "Rel"), ("lead_time", "Lead"), ("failure", "Fail"),
+                        ("prs_team", "PrsTeam"), ("release_team", "RelTeam"), ("lead_time_team", "LeadTeam"), ("failure_team", "FailTeam"),
+                        ("pre_prs", "PrePrs"), ("pre_release", "PreRel"), ("prs_old", "OldPrs"), ("release_old", "OldRel"),
+                        ("prs_with_check", "PrsChk"), ("prs_other", "PrsOth"), ("release_with_check", "RelChk"), ("release_other", "RelOth"),
+                        ("prs_matched", "PrsMat"), ("release_matched", "RelMat"),
+                        ("prs_human", "PrsHum"), ("prs_agentctl", "PrsAgc"), ("release_agentctl", "RelAgc"),
+                        ("prs_noagent", "PrsNoAg"), ("release_noagent", "RelNoAg"),
+                        ("prs_accel", "AccPrs"), ("release_accel", "AccRel"), ("prs_rich", "PrsRich"), ("release_rich", "RelRich")):
+            e = x[key]; dec = 2 if e["kind"] == "ratio" else 1
+            put(f"Evt{nm}{suf}", pct(e["est"], dec) if e["kind"] == "ratio" else sg(e["est"], 1))
+            put(f"Evt{nm}Lo{suf}", pct(e["lo"], dec).replace("-", "$-$")); put(f"Evt{nm}Hi{suf}", pct(e["hi"], dec).replace("-", "$-$"))
+            put(f"Evt{nm}N{suf}", n(e["n"])); put(f"Evt{nm}Abs{suf}", pct(abs(e["est"]), 2 if e["kind"] == "ratio" else 1))
+            d0 = 0 if key.startswith(("lead", "prs")) else 1
+            for g, G in ((("check", "Yes"), ("none", "No")) if "check_before" in e else ()):
+                put(f"Evt{nm}{G}Before{suf}", pct(e[f"{g}_before"], d0)); put(f"Evt{nm}{G}After{suf}", pct(e[f"{g}_after"], d0))
+        for k, nm in (("check_before", "YesBefore"), ("check_after", "YesAfter"), ("none_before", "NoBefore"), ("none_after", "NoAfter")):
+            put(f"EvtAgShare{nm}{suf}", pct(x["agent_share"][k], 0))
+        put(f"EvtAgRead{suf}", n(x["agent_share"]["prs_read"])); put(f"EvtAgMarked{suf}", n(x["agent_share"]["prs_agent"]))
+        put(f"EvtCiBeforeYes{suf}", pct(x["ci_before_pct"]["check"], 0)); put(f"EvtCiBeforeNo{suf}", pct(x["ci_before_pct"]["none"], 0))
+        sk = x["stack_prs"]
+        put(f"EvtStackAdopt{suf}", n(sk["adopting"])); put(f"EvtStackLater{suf}", n(sk["later"]))
+        for k, nm in (("none", "None"), ("extra_practice", "Extra"), ("all", "All")):
+            put(f"EvtStack{nm}{suf}", pct(sk[k]["est"], 2)); put(f"EvtStack{nm}Lo{suf}", pct(sk[k]["lo"], 2)); put(f"EvtStack{nm}Hi{suf}", pct(sk[k]["hi"], 2))
+        put(f"EvtSplitPPrs{suf}", pct(x["prs_split_p"], 2)); put(f"EvtSplitPRel{suf}", pct(x["release_split_p"], 2))
+        g = lambda k: macros[f"Evt{k}{suf}"]
+        ch = lambda key, G: (("$" + BS + "times$" + pct(x[key][G + "_change"], 2)) if x[key]["kind"] == "ratio" else sg(x[key][G + "_change"], 1) + " pt")
+        cells = lambda key: f"{ch(key, 'check')} & {ch(key, 'none')}"
+        rows += [BS + "midrule", BS + "multicolumn{4}{@{}l}{" + BS + "emph{" + lab + f"}} ({g('CheckN')} name a practice at adoption, {g('NoneN')} none)}}" + end,
+                 f"Merged pull requests & {cells('prs')} & $" + BS + f"times${g('Prs')} ({g('PrsLo')}--{g('PrsHi')})" + end,
+                 f"Share with a release & {cells('release')} & {g('Rel')} pt ({g('RelLo')} to {g('RelHi')})" + end,
+                 f"Median time to merge & {cells('lead_time')} & $" + BS + f"times${g('Lead')} ({g('LeadLo')}--{g('LeadHi')})" + end,
+                 f"Failed share of commits & {cells('failure')} & {g('Fail')} pt ({g('FailLo')} to {g('FailHi')})" + end]
+    rows += [BS + "bottomrule",
+             BS + "multicolumn{4}{@{}p{0.97" + BS + "columnwidth}@{}}{Mean change per repository from the window before to the window after, as a ratio for counts and times (logarithms) and in points for shares. Last column: difference between the groups with the controls (95" + BS + "% interval).}" + end,
+             BS + "end{tabular}"]
+    ps = sorted((ev[c][k]["p"], c, k) for c in ("skills", "context") for k in ("prs", "release", "lead_time", "failure"))
+    holm, worst = {}, 0.0
+    for i, (pv, c, k) in enumerate(ps):
+        worst = max(worst, min(1.0, pv * (len(ps) - i))); holm[(c, k)] = worst
+    assert holm[("context", "prs")] < 0.05 and holm[("context", "release")] < 0.05, holm
+    assert all(v >= 0.05 for kk, v in holm.items() if kk not in (("context", "prs"), ("context", "release"))), holm
+    put("EvtHolmRelCt", pct(holm[("context", "release")], 3)); put("EvtContrasts", str(len(ps)))
+    open(os.path.join(REPO, "paper", "tab_event.tex"), "w").write("\n".join(rows) + "\n")
+    # the CLAUDE.md and AGENTS.md files with a target: counts from the reading of one author, agreement with the model (targets_human.py)
+    tp = pd.read_csv("validation/llm/purpose/human/targets33_author.csv").merge(
+        pd.read_csv("validation/llm/purpose/targets_project_files.csv")[["sha", "repo"]], on="sha")
+    th = json.load(open("validation/llm/purpose/human/targets33_summary.json"))
+    assert th["files"] == len(tp) and th["author"]["value"] == int((tp.use == "value").sum())
+    put("TgtExamples", str(th["examples"])); put("TgtAgreeN", str(th["compared"]))
+    put("TgtAgreeSame", str(th["same_use"])); put("TgtAgreeKappa", pct(th["kappa_use"], 2))
+    put("TgtAgreeValueSame", str(th["same_value"])); put("TgtAgreeValueKappa", pct(th["kappa_value"], 2))
+    put("TgtBothValue", str(th["both_value"])); put("TgtModelValue", str(th["model"]["value"]))
+    for use, nm in (("value", "Value"), ("direction", "Direction"), ("track", "Track"), ("feeds", "Feeds"), ("other", "Other")):
+        put(f"TgtProj{nm}", str(int((tp.use == use).sum())))
+    put("TgtProjTier", str(int((tp.value == "tier").sum()))); put("TgtProjOwn", str(int((tp.value == "own").sum())))
+    put("TgtProjN", str(len(tp))); put("TgtProjRepos", str(tp.repo.nunique()))
     b = r["both"]
     put("BothRepos", n(b["repos"])); put("BothGivenYes", pct(b["skill_check_given_context_check"]["pct"]))
     put("BothGivenNo", pct(b["skill_check_given_no_context_check"]["pct"])); put("BothOr", pct(b["odds_ratio"]))
@@ -552,6 +673,18 @@ def practices() -> None:
              f"{BS}quad Repository age, per year & {pct(orr('skills', 'age')['or'], 2)} & {pct(orr('context', 'age')['or'], 2)}" + end,
              BS + "bottomrule", BS + "end{tabular}"]
     open(os.path.join(REPO, "paper", "tab_repos.tex"), "w").write("\n".join(rows) + "\n")
+    # the regression of RQ2, as it is printed in the paper
+    ci = lambda c, k: f"{pct(orr(c, k)['or'], 2)} ({pct(orr(c, k)['lo'], 2)}--{pct(orr(c, k)['hi'], 2)})"
+    rows = [BS + "begin{tabular}{@{}lrr@{}}", BS + "toprule", " & Skills & Agent files" + end, BS + "midrule"]
+    for k, lab in (("lang:Rust", "Rust"), ("lang:Go", "Go"), ("lang:TypeScript", "TypeScript"), ("log_stars", "Stars, per tenfold increase"),
+                   ("log_files", "Files of the artifact, per tenfold"), ("age", "Repository age, per year")):
+        rows.append(f"{lab} & {ci('skills', k)} & {ci('context', k)}" + end)
+    rows += [BS + "midrule", f"Repositories & {n(r['models']['skills']['n'])} & {n(r['models']['context']['n'])}" + end,
+             f"Pseudo-$R^2$ & {pct(r['models']['skills']['pseudo_r2'], 2)} & {pct(r['models']['context']['pseudo_r2'], 2)}" + end,
+             BS + "bottomrule",
+             BS + "multicolumn{3}{@{}p{0.97" + BS + "columnwidth}@{}}{Odds ratios (95" + BS + "% intervals); languages against Python.}" + end,
+             BS + "end{tabular}"]
+    open(os.path.join(REPO, "paper", "tab_regression.tex"), "w").write("\n".join(rows) + "\n")
     sh = json.load(open("data/practices/skill_history.json"))
     put("HistN", n(sh["with_history"])); put("HistEditedCheck", pct(sh["edited"]["check"]["pct"])); put("HistEditedNoCheck", pct(sh["edited"]["no_check"]["pct"]))
     o = sh["edited_model"]["odds_ratios"]["chk"]
@@ -583,6 +716,27 @@ def loose() -> None:
     put("LooseNExpr", str(len([e for e in d.loc["skills"].index if e not in ("any", "strict texts also matched here")])))
     from statistical_tests import wilson
     v = json.load(open("data/validation/llm_summary.json"))
+    # files of the random samples that use the word productivity, and how many of them name a framework or metric
+    _cl = json.load(open("validation/claims/sample.json"))
+    for _c2, _suf in (("skills", "Sk"), ("context", "Ct")):
+        _x = _cl[_c2]
+        put(f"ClaimSample{_suf}", n(_x["sampled"])); put(f"ClaimWord{_suf}", n(_x["word"])); put(f"ClaimWordPct{_suf}", pct(100 * _x["word"] / _x["sampled"]))
+        put(f"ClaimWordMetric{_suf}", str(_x["word_and_metric"])); put(f"ClaimWordMetricPct{_suf}", pct(100 * _x["word_and_metric"] / _x["word"]))
+    # files with no match in which at least two raters found measurement of delivery, per dataset
+    import glob as _g, collections as _c
+    _lab = _c.defaultdict(list)
+    for _r in ("claude", "gemini", "openai"):
+        for _f in _g.glob(f"validation/llm/{_r}/*recall*.json"):
+            for _x in json.load(open(_f)):
+                _lab[int(_x["id"])].append(_x["answer"])
+    _it = pd.read_csv("validation/llm/recall_items.csv")
+    _it["yes"] = [_lab[int(i)].count("y") >= 2 for i in _it.id]
+    assert int(_it.yes.sum()) == int(macros["ValRecMajority"])
+    for _c2, _suf in (("skills", "Sk"), ("context", "Ct")):
+        put(f"ValRecYes{_suf}", str(int(_it[_it.corpus == _c2].yes.sum()))); put(f"ValRecN{_suf}", str(int((_it.corpus == _c2).sum())))
+    _pv = json.load(open("validation/practices/summary.json"))["missed"]
+    for _k, _nm in (("lint_command", "Lint"), ("type_check", "Type"), ("build_command", "Build")):
+        put(f"PracMiss{_nm}Sk", pct(_pv[_k]["skills"]["pct"])); put(f"PracMiss{_nm}Ct", pct(_pv[_k]["context"]["pct"]))
     y = int(macros["ValRecMajority"]); nn = int(macros["ValRecItems"].replace(",", "").replace("{", "").replace("}", ""))
     lo, hi = wilson(y, nn)
     put("ValRecLo", pct(100 * lo)); put("ValRecHi", pct(100 * hi))
@@ -631,6 +785,10 @@ def purpose() -> None:
     texts = {json.loads(l)["id"]: json.loads(l)["text"] for l in open("validation/llm/purpose/precision_items.jsonl")}
     for c, (item, quote) in PURPOSE_EXAMPLES.items():
         assert quote in texts[item], (c, item)  # the examples quoted in the paper are verbatim
+    # targets quoted in the discussion: both are CLAUDE.md files whose label is t (Markdown emphasis removed)
+    for item, quote in ((1671, "Lead Time for Changes: Time from commit to production. Target: less than one hour"),
+                        (1955, "DORA: daily deploys, MTTR < 15 min, change failure rate < 1%")):
+        assert quote in texts[item].replace("*", ""), item
 
 
 def framework_content() -> None:
@@ -639,12 +797,19 @@ def framework_content() -> None:
     BS = "\\"
     end = " " + BS + BS
     put("FcN", n(d["files"]))
+    # later DORA names inside the files that name a framework or metric (matched texts, both datasets)
+    newer = duckdb.sql("""SELECT sum(regexp_matches(text, '(?i)rework rate')::int), sum(regexp_matches(text, '(?i)failed deployment recovery time')::int),
+                                 sum((regexp_matches(text, '(?i)rework rate') AND regexp_matches(text, '(?i)change[ -]fail(?:ure)? rate'))::int)
+                          FROM (SELECT DISTINCT sha, text FROM 'data/productivity/matched_texts/*.parquet')""").fetchall()[0]
+    put("FcReworkN", n(newer[0])); put("FcFdrtN", n(newer[1])); put("FcReworkCfrN", n(newer[2]))
     import framework_content as FC
     put("FcWindow", str(FC.WINDOW))
     for k, nm in (("DORA", "Dora"), ("SPACE", "Space"), ("DevEx", "Devex"), ("Accelerate", "Accelerate")):
         put(f"Fc{nm}Pct", pct(d["frameworks"][k]["pct"])); put(f"Fc{nm}N", n(d["frameworks"][k]["files"]))
     put("FcFourN", n(d["four_keys"]["files"])); put("FcFourPct", pct(d["four_keys"]["pct"])); put("FcEliteN", str(d["elite"]["files"]))
     nc = d["near_copies"]
+    for lab_, nm_ in (("t", "Target"), ("m", "Measure"), ("p", "Passing")):
+        put(f"PurpVal{nm_}", str(round(d["by_purpose"][lab_]["with_value_pct"]))); put(f"PurpCopy{nm_}", str(round(100 - d["by_purpose"][lab_]["single_pct"])))
     put("FcGroups", n(nc["groups"])); put("FcGroupDora", pct(nc["dora_pct"])); put("FcGroupFour", pct(nc["four_pct"])); put("FcGroupTarget", pct(nc["target_pct"]))
     m = d["metrics"]
     keys = [m[k] for k in ("change failure rate", "deployment frequency", "lead time", "time to restore")]

@@ -111,15 +111,17 @@ def main() -> None:
         four &= has(METRICS[k])
     res["four_keys"] = row(four)
     res["elite"] = row(has(r"\belite\b"))
+    with_value = [False] * len(T)
     for k, vrx in VALUES.items():
         count, files = collections.Counter(), 0
-        for t in T.text:
+        for row_i, t in enumerate(T.text):
             seen = set()
             for m in re.finditer(METRICS[k], t, re.I):
                 v = re.search(vrx, t[m.end():m.end() + WINDOW].split("\n")[0], re.I)
                 if v:
                     seen.add(norm(v.group(0)))
             files += bool(seen); count.update(seen)
+            with_value[row_i] = with_value[row_i] or bool(seen)
         res["values"][k] = {"files": files, "top": count.most_common(8)}
     # near-copies: the same counts with each group of near-identical texts counted once
     from scipy.sparse import csr_matrix
@@ -132,6 +134,12 @@ def main() -> None:
     g = pd.DataFrame({"group": T.group, "dora": has(FRAMEWORKS["DORA"]), "four": four, "target": T.label == "t"}).groupby("group").max()
     res["near_copies"] = {"threshold": NEAR_COPY, "groups": int(n_groups), "single": int((T.group.value_counts() == 1).sum()),
                           "dora_pct": 100 * float(g.dora.mean()), "four_pct": 100 * float(g.four.mean()), "target_pct": 100 * float(g.target.mean())}
+    # a value next to a metric, and a text found only once, by the purpose of the file
+    T["with_value"] = with_value
+    T["single"] = T.group.map(T.group.value_counts()) == 1
+    res["by_purpose"] = {lab: {"files": int((T.label == lab).sum()), "with_value_pct": 100 * float(T[T.label == lab].with_value.mean()),
+                               "single_pct": 100 * float(T[T.label == lab].single.mean())} for lab in ("t", "m", "k", "p")}
+    res["with_value"] = {"files": int(T.with_value.sum()), "target": int((T.with_value & (T.label == "t")).sum())}
     json.dump(res, open(OUT, "w"), indent=1, ensure_ascii=False)
     show = lambda d: pd.DataFrame(d).T.round(1).sort_values("pct", ascending=False).to_string()
     print(show(res["frameworks"])); print(show(res["metrics"]))

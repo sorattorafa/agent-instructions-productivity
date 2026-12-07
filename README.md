@@ -17,11 +17,10 @@ Contributions:
 - **A dataset of agent files** that complements GitSkills, with its
   collector.
 - **An analysis of every distinct file of both datasets**:
-  - **RQ1** — Which delivery practices and which delivery metrics do agent
-    skills and agent files name?
-  - **RQ2** — Which projects name the checks and the metrics?
-  - **RQ3** — When skills and agent files name delivery metrics, with what
-    values and for what purpose?
+  - **RQ1** — Which delivery practices do agent skills and agent files name?
+  - **RQ2** — Which delivery metrics do the files name?
+  - **RQ3** — When the files name delivery metrics, with what values and for
+    what purpose?
 
 Every number in the paper is a LaTeX macro written by `scripts/synthesis.py`
 from the files in `data/`; nothing is typed by hand.
@@ -33,9 +32,14 @@ from the files in `data/`; nothing is typed by hand.
 | `scripts/practices.py` | the 13 practice indicators over every distinct file (`census_context`, `census_skills`) | `data/practices/` |
 | `scripts/practice_items.py`, `practice_agreement.py`, `practice_roles.py` | samples for the raters and agreement of the three models | `validation/practices/` |
 | `scripts/practice_human.py` | the author and the second coder against the model majority | `validation/practices/human/summary.json` |
-| `scripts/practice_repos.py` | RQ2: repositories, regressions, both artifacts, repositories that name a metric | `data/practices/repos_summary.json` |
+| `scripts/practice_repos.py` | repositories, regressions, both artifacts, repositories that name a metric (not in the paper) | `data/practices/repos_summary.json` |
+| `scripts/readme_baseline.py` | RQ2: the same patterns on the README of 30,000 sampled repositories per dataset | `data/readme_baseline/` |
+| `scripts/delivery_proxies.py`, `metric_given_delivery.py` | RQ2: releases and commit checks of the sampled repositories; share that names a metric among those with either | `data/delivery/`, `data/productivity/given_delivery.json` |
+| `scripts/metric_given_practice.py` | RQ2: share that names a metric among the files that name a practice or a release | `data/productivity/given_practice.json` |
+| `scripts/targets_human.py` | RQ3: the 33 project files with a target, one author against the model | `validation/llm/purpose/human/targets33_summary.json` |
+| `scripts/delivery_event.py` | before and after adoption (not in the paper; `synthesis.py` still reads its summary) | `data/delivery/summary_event_120.json` |
 | `scripts/productivity.py`, `framework_content.py` | files that name a framework or metric; which ones, values, near-copy groups | `data/productivity/` |
-| `scripts/purpose_agreement.py`, `purpose_human.py` | RQ3: purpose labels of the three models and of a PhD student | `validation/llm/purpose/` |
+| `scripts/purpose_agreement.py`, `purpose_human.py` | RQ3: purpose labels of the three models and of a second author | `validation/llm/purpose/` |
 | `scripts/figure_checks.py` | Fig. 1 | `paper/fig_checks.pdf` |
 | `scripts/synthesis.py` | every number and table of the paper | `paper/numbers.tex`, `paper/tab_*.tex` |
 

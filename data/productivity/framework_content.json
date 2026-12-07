@@ -329,5 +329,31 @@
   "dora_pct": 78.17460317460318,
   "four_pct": 37.38095238095238,
   "target_pct": 20.317460317460316
+ },
+ "by_purpose": {
+  "t": {
+   "files": 492,
+   "with_value_pct": 41.86991869918699,
+   "single_pct": 43.08943089430895
+  },
+  "m": {
+   "files": 417,
+   "with_value_pct": 43.16546762589928,
+   "single_pct": 70.26378896882494
+  },
+  "k": {
+   "files": 205,
+   "with_value_pct": 15.121951219512194,
+   "single_pct": 46.34146341463415
+  },
+  "p": {
+   "files": 873,
+   "with_value_pct": 7.674684994272623,
+   "single_pct": 50.057273768613975
+  }
+ },
+ "with_value": {
+  "files": 515,
+  "target": 206
  }
 }

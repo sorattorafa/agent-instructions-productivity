@@ -109,6 +109,32 @@ def main() -> None:
         x = con.sql(f"SELECT count(*), sum({t}.any_check::int) FROM fr JOIN {t} USING (repo)").fetchall()[0]
         y = con.sql(f"SELECT count(*), sum({t}.any_check::int) FROM fr JOIN {t} USING (repo) WHERE fr.target").fetchall()[0]
         res["framework_repos"][name] = {"any": share(x[1], x[0]), "target": share(y[1], y[0])}
+        # the same question with the controls of the regression: an indicator for the repositories that
+        # name a metric, (a) added to the model above and (b) with only the checks named in files other
+        # than those that name the metric, among the repositories that have such files
+        con.register("lab_shas", lab[lab.corpus == name][["sha"]])
+        con.sql(f"""CREATE OR REPLACE TABLE ro AS SELECT lower(o.repo) AS repo, bool_or({chk}) AS check_other, count(*) AS n_other
+                    FROM '{occ}' o JOIN '{OUT}/census_{name}/*.parquet' f USING (sha)
+                    WHERE o.sha NOT IN (SELECT sha FROM lab_shas) GROUP BY 1""")
+        d = con.sql(f"""SELECT a.any_check::int AS y, coalesce(ro.check_other, false)::int AS y_other, coalesce(ro.n_other, 0) AS n_other,
+                               a.n_files, a.stars, a.language, a.age_years, (fr.repo IS NOT NULL)::int AS metric
+                        FROM {name} a LEFT JOIN fr USING (repo) LEFT JOIN ro USING (repo)""").df()
+        d["lang"] = d.language.where(d.language.isin(LANGS), "other").fillna("other")
+        for col in ("y", "y_other", "n_other", "stars", "age_years", "n_files", "metric"):
+            d[col] = pd.to_numeric(d[col], errors="coerce").astype(float)
+        d = d.dropna(subset=["stars", "age_years", "n_files"])
+        d["log_stars"] = np.log10(d.stars + 1); d["log_files"] = np.log10(d.n_files); d["age"] = d.age_years.clip(lower=0)
+
+        def metric_or(frame, formula):
+            m = smf.logit(formula, frame).fit(disp=0)
+            lo, hi = m.conf_int().loc["metric"]
+            return {"or": float(np.exp(m.params["metric"])), "lo": float(np.exp(lo)), "hi": float(np.exp(hi)),
+                    "n": int(m.nobs), "metric_repos": int(frame.metric.sum())}
+        res["framework_repos"][name]["adjusted"] = metric_or(d, "y ~ metric + log_stars + log_files + age + C(lang, Treatment('Python'))")
+        o = d[d.n_other >= 1].copy(); o["log_other"] = np.log10(o.n_other)
+        res["framework_repos"][name]["adjusted_other_files"] = {**metric_or(o, "y_other ~ metric + log_stars + log_other + age + C(lang, Treatment('Python'))"),
+                                                                "share_metric": share(int(o[o.metric == 1].y_other.sum()), int((o.metric == 1).sum())),
+                                                                "share_rest": share(int(o[o.metric == 0].y_other.sum()), int((o.metric == 0).sum()))}
     json.dump(res, open(f"{OUT}/repos_summary.json", "w"), indent=1)
     for name in ("skills", "context"):
         print(name, {k: round(v["pct"], 1) for k, v in res["repos"][name].items()}, "pseudo R2", round(res["models"][name]["pseudo_r2"], 3))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Human check of the purpose labels of RQ3: a PhD student who is not an author
+Human check of the purpose labels of RQ3: a second author, who took no part in
+the patterns, the prompts or the model rating,
 labelled 100 files (50 per artifact), blind to the model labels and with the
 same written instruction. Compares the person with the model majority.
 

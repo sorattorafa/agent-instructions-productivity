@@ -1,0 +1,28 @@
+{
+ "files": 33,
+ "examples": 5,
+ "compared": 28,
+ "author": {
+  "value": 8,
+  "direction": 2,
+  "track": 10,
+  "feeds": 4,
+  "other": 9,
+  "tier": 4,
+  "own": 4
+ },
+ "model": {
+  "value": 8,
+  "direction": 2,
+  "track": 10,
+  "feeds": 3,
+  "other": 10,
+  "tier": 6,
+  "own": 2
+ },
+ "same_use": 18,
+ "kappa_use": 0.5008912655971479,
+ "same_value": 24,
+ "kappa_value": 0.6190476190476191,
+ "both_value": 5
+}

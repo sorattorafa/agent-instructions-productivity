@@ -65,3 +65,17 @@ overleaf*/
 # tables that the paper no longer uses
 paper/tab_ladder.tex
 paper/tab_repos.tex
+
+# README baseline: downloaded texts (regenerable: readme_baseline.py fetch)
+data/readme_baseline/texts/
+data/delivery/repos/
+data/delivery/dates/
+data/delivery/windows/
+data/delivery/versions/
+data/delivery/pretrend/
+data/delivery/agents/
+
+# tables written by synthesis.py that the paper does not use
+paper/tab_delivery.tex
+paper/tab_event.tex
+paper/tab_regression.tex
