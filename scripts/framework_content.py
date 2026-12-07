@@ -140,6 +140,8 @@ def main() -> None:
     res["by_purpose"] = {lab: {"files": int((T.label == lab).sum()), "with_value_pct": 100 * float(T[T.label == lab].with_value.mean()),
                                "single_pct": 100 * float(T[T.label == lab].single.mean())} for lab in ("t", "m", "k", "p")}
     res["with_value"] = {"files": int(T.with_value.sum()), "target": int((T.with_value & (T.label == "t")).sum())}
+    tv = T[(T.label == "t") & T.with_value]  # target files with a value: how many are near-copies of another file
+    res["target_value"] = {"files": int(len(tv)), "near_copy": int((~tv.single).sum()), "near_copy_pct": 100 * float((~tv.single).mean())}
     json.dump(res, open(OUT, "w"), indent=1, ensure_ascii=False)
     show = lambda d: pd.DataFrame(d).T.round(1).sort_values("pct", ascending=False).to_string()
     print(show(res["frameworks"])); print(show(res["metrics"]))

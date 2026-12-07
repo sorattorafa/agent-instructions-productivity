@@ -355,5 +355,10 @@
  "with_value": {
   "files": 515,
   "target": 206
+ },
+ "target_value": {
+  "files": 206,
+  "near_copy": 127,
+  "near_copy_pct": 61.6504854368932
  }
 }

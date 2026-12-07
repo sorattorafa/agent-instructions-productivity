@@ -797,6 +797,7 @@ def framework_content() -> None:
     BS = "\\"
     end = " " + BS + BS
     put("FcN", n(d["files"]))
+    tv = d["target_value"]; put("PurpTgtValN", n(tv["files"])); put("PurpTgtValCopyN", n(tv["near_copy"])); put("PurpTgtValCopyPct", str(round(tv["near_copy_pct"])))
     # later DORA names inside the files that name a framework or metric (matched texts, both datasets)
     newer = duckdb.sql("""SELECT sum(regexp_matches(text, '(?i)rework rate')::int), sum(regexp_matches(text, '(?i)failed deployment recovery time')::int),
                                  sum((regexp_matches(text, '(?i)rework rate') AND regexp_matches(text, '(?i)change[ -]fail(?:ure)? rate'))::int)
