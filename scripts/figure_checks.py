@@ -9,15 +9,6 @@ Input:  data/practices/by_target_census.csv (written by synthesis.py)
 Output: paper/fig_checks.pdf, or the path given as the first argument
 Usage: python scripts/figure_checks.py   (from the repository root)
 """
-Figure of the paper: share of distinct contents that name a check (test,
-lint, type-check or build command) and share that name a test command, for
-skills and for each context file type with at least MIN_FILES distinct
-contents. One row per file type, with the number of distinct contents.
-
-Input:  data/practices/by_target_census.csv (written by synthesis.py)
-Output: paper/fig_checks.pdf
-Usage: python scripts/figure_checks.py   (from the repository root)
-"""
 from __future__ import annotations
 
 import sys
