@@ -977,12 +977,12 @@ def reference_kinds() -> None:
     """Kinds of skill with a reference, one per family, with a line of the most widely held family (reference_origin.py)."""
     d = json.load(open("data/productivity/reference_origin.json"))
     texts = duckdb.sql("SELECT sha, text FROM 'data/productivity/matched_texts/skills.parquet'").df().set_index("sha").text
-    tex = lambda v: v.replace("_", BS + "_").replace("%", BS + "%").replace("<", "$<$")
+    tex = lambda v: v.replace("_", BS + "_").replace("%", BS + "%").replace("<", "$<$").replace("/", "/" + BS + "allowbreak ")  # a path may break after a slash
     small = [k for k in d["kinds"] if k["skills"] < 100 or k["kind"] == "Other"]  # one row for the small kinds and the unassigned skills
-    rest = {"kind": "Other kinds or unassigned", "skills": sum(k["skills"] for k in small), "act_pct": sum(k["skills"] * k["act_pct"] for k in small) / sum(k["skills"] for k in small)}
+    rest = {"kind": "Other or unassigned", "skills": sum(k["skills"] for k in small), "act_pct": sum(k["skills"] * k["act_pct"] for k in small) / sum(k["skills"] for k in small)}
     kinds = sorted([k for k in d["kinds"] if k not in small], key=lambda k: -k["skills"]) + [rest]
     with open("paper/tab_kinds.tex", "w") as fh:
-        fh.write(BS + "begin{tabular}{@{}p{2.25cm}rrp{4.35cm}@{}}" + "\n" + BS + "toprule" + "\n")
+        fh.write(BS + "begin{tabular}{@{}p{2.25cm}rr>{" + BS + "raggedright" + BS + "arraybackslash}p{4.35cm}@{}}" + "\n" + BS + "toprule" + "\n")
         fh.write("Kind of skill & Skills & Action & Line with the reference " + BS * 2 + "\n" + BS + "midrule" + "\n")
         for k in kinds:
             example = KIND_EXAMPLES.get(k["kind"])

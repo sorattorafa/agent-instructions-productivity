@@ -50,7 +50,7 @@ from the files in `data/`; nothing is typed by hand.
 | `scripts/purpose_agreement.py`, `purpose_human.py` | RQ3: purpose labels of the three models and of a second author | `validation/llm/purpose/` |
 | `scripts/claim_items.py`, `claim_agreement.py` | Files of the random samples that use the word productivity, how many of them contain a framework or metric, and the labels of the three models on whether they say how it would be measured | `validation/claims/` |
 | `scripts/purpose_corrected.py` | RQ2: shares of action and mention corrected by the labels of the second author, with bootstrap intervals | `validation/llm/purpose/human/corrected.json` |
-| `scripts/figure_checks.py` | Checks per file type, a plot that is not in the paper (the shares are in the text of RQ1) | `paper/fig_checks.pdf` |
+| `scripts/figure_checks.py` | Fig. 1: share of files with a test command and with any of the four checks, for skills and four types of agent files | `paper/fig_checks.pdf` |
 | `scripts/synthesis.py` | every number and table of the paper | `paper/numbers.tex`, `paper/tab_*.tex` |
 
 The per-file flags of the census (`data/practices/census_*/`) and the copy of
