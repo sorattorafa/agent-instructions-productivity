@@ -79,3 +79,6 @@ data/delivery/agents/
 paper/tab_delivery.tex
 paper/tab_event.tex
 paper/tab_regression.tex
+
+# READMEs of the repositories with a reference (regenerable: reference_readmes.py fetch)
+data/productivity/readmes/

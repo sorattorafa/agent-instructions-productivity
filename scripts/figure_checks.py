@@ -48,7 +48,7 @@ def main() -> None:
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.set_ylim(ys[0] - 0.6, ys[-1] + 0.6)
     ax.set_xlim(0, 60); ax.set_xticks(range(0, 61, 10))
-    ax.set_xlabel("Distinct contents that name it (%)", labelpad=2)
+    ax.set_xlabel("Distinct contents that contain it (%)", labelpad=2)
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(MUTED)

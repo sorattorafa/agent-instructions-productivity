@@ -1,0 +1,62 @@
+{
+ "sample": 100,
+ "by_dataset": {
+  "context": 50,
+  "skills": 50
+ },
+ "model_action_pct": 43.680922633349354,
+ "model_mention_pct": 51.80201826045171,
+ "model_none_pct": 4.517059106198943,
+ "sample_model_action_pct": 40.0,
+ "sample_human_action_pct": 42.0,
+ "confusion_model_rows_human_cols": {
+  "action": {
+   "action": 32,
+   "mention": 9,
+   "none": 1
+  },
+  "mention": {
+   "action": 8,
+   "mention": 50,
+   "none": 0
+  }
+ },
+ "action": {
+  "direct": {
+   "pct": 41.22248918789043,
+   "lo": 30.889956751561748,
+   "hi": 51.388755406054784
+  },
+  "calibrated": {
+   "pct": 46.66359499109591,
+   "lo": 38.48969409374864,
+   "hi": 54.38885917992822
+  }
+ },
+ "mention": {
+  "direct": {
+   "pct": 58.77751081210957,
+   "lo": 48.611244593945216,
+   "hi": 69.11004324843825
+  },
+  "calibrated": {
+   "pct": 53.33640500890409,
+   "lo": 45.61114082007178,
+   "hi": 61.51030590625136
+  }
+ },
+ "by_dataset_action": {
+  "skills": {
+   "model_action_pct": 43.59861591695502,
+   "human_sample_action_pct": 40.0,
+   "calibrated": 49.0920008141665,
+   "n": 50
+  },
+  "context": {
+   "model_action_pct": 43.86792452830189,
+   "human_sample_action_pct": 44.0,
+   "calibrated": 41.14622641509434,
+   "n": 50
+  }
+ }
+}

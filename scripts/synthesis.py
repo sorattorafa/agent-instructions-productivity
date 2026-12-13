@@ -126,7 +126,7 @@ def corpus_table() -> None:
     rows += [r"\midrule", rf"All agent files & {n(c.occurrences)} & {n(c.distinct)} & {pct(c.pct_redundant)} & "
                           rf"{n(ln['(context, all)'])} & \FwPermilCtx \\",
                r"\bottomrule",
-               r"\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{Copies: occurrences that repeat an earlier content. Median length: in characters. Framework: distinct contents that name a framework or metric. A content under two file types counts in both rows.}",
+               r"\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{Copies: occurrences that repeat an earlier content. Median length: in characters. Framework: distinct contents that refer to a framework or metric. A content under two file types counts in both rows.}",
                r"\end{tabular}"]
     open(os.path.join(REPO, "paper", "tab_corpus.tex"), "w").write("\n".join(rows) + "\n")
     put("MedCharsSkills", n(ln["SKILL.md"])); put("MedCharsCtx", n(ln["(context, all)"]))
@@ -518,7 +518,7 @@ def practices() -> None:
         put("HandTwoCodersRereadSame", str(hu["second"]["practices_coders_reread"]["same"]))
         put("HandTwoPracKappa", pct(hu["second"]["practices"]["kappa"], 2))
     put("HandRoleAuthorPct", str(round(100 * hu["role"]["author_y"] / hu["role"]["items"]))); put("HandRoleModelsPct", str(round(100 * hu["role"]["models_y"] / hu["role"]["items"])))
-    rows = [BS + "begin{tabular}{@{}lrrr@{}}", BS + "toprule", "The file names a\\ldots & Skills & Agent files & Precision" + end, BS + "midrule"]
+    rows = [BS + "begin{tabular}{@{}lrrr@{}}", BS + "toprule", "Practice in the file & Skills & Agent files & Precision" + end, BS + "midrule"]
     for title, members in groups:
         rows.append(BS + "multicolumn{4}{@{}l}{" + BS + "emph{" + title + "}}" + end)
         for k in members:
@@ -830,13 +830,200 @@ def framework_content() -> None:
              "time to restore": "Time to restore (MTTR)", "code coverage": "Code coverage", "service level objective": "Service level objective",
              "cycle time": "Cycle time", "review or merge time": "Review or merge time", "velocity": "Velocity (team, sprint)",
              "developer satisfaction": "Developer satisfaction", "cognitive load": "Cognitive load", "flow state": "Flow state, focus time"}
-    rows = [BS + "begin{tabular}{@{}lrrrr@{}}", BS + "toprule", " & & Agent & As a & Measuring" + end, "Metric named & Skills & files & target & task" + end, BS + "midrule"]
+    rows = [BS + "begin{tabular}{@{}lrrrr@{}}", BS + "toprule", " & & Agent & As a & Measuring" + end, "Metric & Skills & files & target & task" + end, BS + "midrule"]
     for k, e in sorted(m.items(), key=lambda kv: -kv[1]["files"]):
         rows.append(f"{label[k]} & {e['skills']:,} & {e['context']:,} & {round(e['target_pct'])}{BS}% & {round(e['measure_pct'])}{BS}%" + end)
     rows += [BS + "bottomrule",
              BS + "multicolumn{5}{@{}p{0.97" + BS + "columnwidth}@{}}{As a target: files in which the metric is a target for the agent's work. Measuring task: files whose task is to measure. Both by at least two of three model raters.}" + end,
              BS + "end{tabular}"]
     open(os.path.join(REPO, "paper", "tab_metrics.tex"), "w").write("\n".join(rows) + "\n")
+
+
+def skill_kinds() -> None:
+    """Kinds of skills that refer to a framework or metric, and action against mention (skill_types.py)."""
+    d = json.load(open("data/productivity/skill_types.json"))
+    for key, suf in (("all", ""), ("skills", "Sk"), ("context", "Ct")):
+        put(f"PurpAct{suf}", pct(d[key]["act_pct"])); put(f"PurpMention{suf}", pct(d[key]["mention_pct"]))
+        put(f"PurpAct{suf}N", n(d[key]["act"])); put(f"PurpMention{suf}N", n(d[key]["mention"]))
+    for name, macro in (("git-workflow-and-versioning", "NameGitWorkflow"), ("deployment-pipeline-design", "NamePipelineDesign"),
+                        ("deployment-engineer", "NameDeployEngineer"), ("cto-advisor", "NameCtoAdvisor")):
+        put(macro, str(d["top_names"][name]["n"])); put(macro + "Mention", str(d["top_names"][name]["mention"]))
+        put(macro + "Act", str(d["top_names"][name]["act"]))
+    BS = chr(92)
+    end = " " + BS + BS
+    rows = [BS + "begin{tabular}{@{}lrrr@{}}", BS + "toprule", "Kind of skill (keywords in its name) & Skills & Acts & Mentions" + end, BS + "midrule"]
+    for k, v in d["kinds"].items():
+        rows.append(f"{k} & {v['n']} & {round(v['act_pct'])}{BS}% & {round(v['mention_pct'])}{BS}%" + end)
+    rows += [BS + "midrule", f"All skills with a reference & {n(d['skills']['n'])} & {round(d['skills']['act_pct'])}{BS}% & {round(d['skills']['mention_pct'])}{BS}%" + end,
+             BS + "bottomrule",
+             BS + "multicolumn{4}{@{}p{0.97" + BS + "columnwidth}@{}}{Acts: the skill asks the agent to measure a metric or to work toward it. Mentions: the metric is a passing mention or knowledge listed for a role. Rows do not sum to 100" + BS + "% where the three models had no majority.}" + end,
+             BS + "end{tabular}"]
+    open(os.path.join(REPO, "paper", "tab_skillkinds.tex"), "w").write("\n".join(rows) + "\n")
+    # the skill excerpts quoted in the paper are verbatim
+    import pandas as pd
+    texts = "\n".join(pd.read_parquet("data/productivity/matched_texts/skills.parquet").text)
+    for quote in ("DORA research consistently shows trunk-based development correlates with high-performing engineering teams",
+                  "Implement DORA and SPACE metrics",
+                  "Green: daily, Yellow: weekly, Red: monthly or less",
+                  "Deployment frequency, lead time, change failure rate, recovery time"):
+        assert quote in texts, quote
+
+
+def reference_context() -> None:
+    """How the skills write the reference and in which repositories they are (reference_context.py)."""
+    d = json.load(open("data/productivity/reference_context.json"))
+    put("CtxLocated", n(d["located"]))
+    for key, macro in (("list", "CtxList"), ("table", "CtxTable"), ("front_matter", "CtxFront"), ("code", "CtxCode")):
+        put(macro, str(round(d["all"][key])))
+    for key, macro in (("h_metrics", "CtxHeadMetrics"), ("w_duration", "CtxDuration"), ("w_target", "CtxTarget"), ("w_compute", "CtxCompute")):
+        put(macro + "Act", str(round(d["action"][key]))); put(macro + "Men", str(round(d["mention"][key])))
+    r = d["repositories"]
+    put("RepoMedSkillsRef", str(round(r["with_reference"]["median_skills"]))); put("RepoMedSkillsOther", str(round(r["others"]["median_skills"])))
+    put("RepoBigRef", str(round(r["with_reference"]["pct_50_or_more"]))); put("RepoBigOther", str(round(r["others"]["pct_50_or_more"])))
+    put("RepoRefShare", pct(r["with_reference"]["median_pct_of_skills_with_ref"]))
+
+
+def reference_origin() -> None:
+    """Families of copied skills, READMEs of the repositories and what surrounds the reference (reference_origin.py)."""
+    d = json.load(open("data/productivity/reference_origin.json"))
+    c, o, r, a, x = d["copied"], d["own"], d["readme"], d["codes_action"], d["context"]
+    put("FamN", n(d["families"])); put("FamOneOwner", n(d["families_one_owner"]))
+    put("FamMidN", n(d["families"] - d["families_one_owner"] - c["families"]))
+    put("FamCopiedN", str(c["families"])); put("FamCopiedMin", str(c["min_owners"]))
+    put("FamCopiedRepos", n(c["repos"])); put("FamCopiedReposPct", str(round(c["repos_pct"])))
+    put("FamCopiedAct", str(round(c["act_pct"]))); put("FamOwnAct", str(round(o["act_pct"])))
+    put("FamOwnRepos", n(o["repos"]))
+    put("ReadmeN", n(r["with_readme"])); put("ReadmeCopiedN", n(r["n_copied_only"])); put("ReadmeOwnN", n(r["n_own"]))
+    put("ReadmeCopiedRefers", pct(r["refers_copied_only"])); put("ReadmeOwnRefers", str(round(r["refers_own"])))
+    put("NearSourceAct", str(round(a["source"]))); put("NearScriptAct", str(round(a["script"])))
+    put("NearFormulaAct", str(round(a["formula"]))); put("NearTiersAct", str(round(a["tiers"]))); put("NearReportAct", str(round(a["report"])))
+    put("NearActN", n(d["codes_action_n"]))
+    put("CtxReadmeN", n(x["with_readme"])); put("CtxReadmeRefers", str(round(x["readme_refers"])))
+    cp, ow, ac, me = (d["compare"][k] for k in ("copied", "own", "action", "mention"))
+    e, g, af, both = d["copies_edit"], d["guard_skills"], d["agent_files"], d["both"]
+    tr, bf = d["tiers"], d["by_family"]
+    put("TierSkills", n(tr["skills"])); put("TierYearPct", str(round(tr["state_year_pct"]))); put("TierCfrHigh", str(tr["cfr_15"])); put("TierCfrLow", str(tr["cfr_5"]))
+    put("DescActFam", str(round(bf["action"]["in_description"]))); put("DescMenFam", str(round(bf["mention"]["in_description"])))
+    put("CopyLocalN", n(e["one_owner_versions"])); put("CopyLocalSamePct", str(round(e["one_owner_same_pct"])))
+    put("FamCopiedSkills", n(cp["n"])); put("FamOwnSkills", n(ow["n"]))
+    put("CopySamePct", str(round(e["same_pct"]))); put("CopyNumbersChanged", str(e["numbers_changed"]))
+    put("DescAct", str(round(ac["in_description"]))); put("DescMen", str(round(me["in_description"])))
+    put("ManagerAct", str(round(ac["manager"]))); put("ManagerMen", str(round(me["manager"])))
+    put("NearCommandAct", str(round(ac["command"]))); put("ReworkOwn", pct(ow["rework"]))
+    put("GuardMisuse", str(round(g["misuse"]))); put("GuardInvent", str(round(g["invent"])))
+    put("ProjReadmeN", n(af["project_repos"])); put("ProjReadmeRefers", str(round(af["project_readme_refers"])))
+    put("DemandReadmeN", n(af["on_demand_repos"])); put("DemandReadmeRefers", str(round(af["on_demand_readme_refers"])))
+    put("ProjMeasuringN", str(af["measuring_repos"])); put("ProjMeasuringTool", str(af["measuring_measures"]))
+    put("DemandCopyOfSkill", str(round(af["on_demand_copy_of_skill"])))
+    put("SkillRefWithFiles", n(both["skill_repos_with_agent_files"])); put("SkillRefAlsoFile", n(both["also_reference_in_agent_file"]))
+    lo = [min(x[k] for x in d["stability"]) for k in ("repos_pct", "copied_act", "own_act")]
+    hi = [max(x[k] for x in d["stability"]) for k in ("repos_pct", "copied_act", "own_act")]
+    put("StableSpread", str(round(max(h - l for h, l in zip(hi, lo)) + 0.5)))
+    rows = [("Families", str(c["families"]), n(d["families_one_owner"])), ("Distinct skills", n(cp["n"]), n(ow["n"])),
+            ("Repositories", n(c["repos"]), n(o["repos"])),
+            ("Reference is an action (\\%)", str(round(c["act_pct"])), str(round(o["act_pct"]))),
+            ("Reference in the skill description (\\%)", str(round(cp["in_description"])), str(round(ow["in_description"]))),
+            ("Performance tiers next to the reference (\\%)", str(round(cp["tiers"])), str(round(ow["tiers"]))),
+            ("README of the repository refers to a metric (\\%)", pct(r["refers_copied_only"]), str(round(r["refers_own"])))]
+    with open("paper/tab_origin.tex", "w") as fh:
+        fh.write("\\begin{tabular}{lrr}\n\\toprule\n & Copied & One owner \\\\\n\\midrule\n")
+        for row in rows:
+            fh.write(" & ".join(row) + " \\\\\n")
+        fh.write("\\bottomrule\n\\end{tabular}\n")
+    texts = duckdb.sql("SELECT string_agg(text, ' ') FROM 'data/productivity/matched_texts/skills.parquet'").fetchall()[0][0]
+    readmes = " ".join(pd.read_parquet("data/productivity/readmes/skills.parquet").readme.dropna())
+    for quote in ("This directly protects two DORA metrics", "Calculate DORA metrics from git + deploy logs"):
+        assert quote in texts, quote
+    for quote in ("earn autonomy through measurable performance",):
+        assert quote in readmes, quote
+    # the two excerpts of the figure, each from one skill and in this order
+    figure = {"a": ("### Trunk-Based Development (Recommended)",
+                    "Keep `main` always deployable. Work in short-lived feature branches that merge back within 1-3 days.",
+                    "DORA research consistently shows trunk-based development correlates with high-performing engineering teams."),
+              "b": ('description: "Calculate DORA metrics from git + deploy logs"', "## Change Failure Rate", "```bash",
+                    "# Reverts and hotfixes in last 30 days",
+                    'git log --since="30 days ago" --oneline --grep="revert\\|hotfix\\|rollback" -i | wc -l',
+                    "# vs total deploys", 'git tag --sort=-creatordate --after="30 days ago" | wc -l')}
+    skills = pd.read_parquet("data/productivity/matched_texts/skills.parquet").text
+    def in_order(text: str, lines: tuple) -> bool:
+        at = 0
+        for line in lines:
+            at = text.find(line, at)
+            if at < 0:
+                return False
+            at += len(line)
+        return True
+
+    for panel, lines in figure.items():
+        assert any(in_order(t, lines) for t in skills), panel
+    table = pd.read_csv("data/productivity/reference_skills.csv")
+    assert len(table) == d["skills"] and table.sha.is_unique, len(table)
+
+
+KIND_EXAMPLES = {  # one line with the reference, from the family of each kind that the most owners hold
+    "Deployment, release and CI/CD": "Deployment Frequency - How often deployments occur",
+    "Review and testing": "DORA metrics tracking for review effectiveness",
+    "Engineering leadership": "See references/engineering_metrics.md for DORA metrics and the engineering health dashboard",
+    "Metrics and developer experience": "You are a Developer Experience (DX) optimization specialist",
+    "Retrospectives and planning": "Change Failure Rate: < 5%",
+    "Incidents and reliability": "Path to production telemetry, incident reports, and DORA metrics",
+}
+
+
+BS = chr(92)
+
+
+def reference_kinds() -> None:
+    """Kinds of skill with a reference, one per family, with a line of the most widely held family (reference_origin.py)."""
+    d = json.load(open("data/productivity/reference_origin.json"))
+    texts = duckdb.sql("SELECT sha, text FROM 'data/productivity/matched_texts/skills.parquet'").df().set_index("sha").text
+    tex = lambda v: v.replace("_", BS + "_").replace("%", BS + "%").replace("<", "$<$")
+    small = [k for k in d["kinds"] if k["skills"] < 100 or k["kind"] == "Other"]  # one row for the small kinds and the unassigned skills
+    rest = {"kind": "Other kinds or unassigned", "skills": sum(k["skills"] for k in small), "act_pct": sum(k["skills"] * k["act_pct"] for k in small) / sum(k["skills"] for k in small)}
+    kinds = sorted([k for k in d["kinds"] if k not in small], key=lambda k: -k["skills"]) + [rest]
+    with open("paper/tab_kinds.tex", "w") as fh:
+        fh.write(BS + "begin{tabular}{@{}p{2.25cm}rrp{4.35cm}@{}}" + "\n" + BS + "toprule" + "\n")
+        fh.write("Kind of skill & Skills & Action & Line with the reference " + BS * 2 + "\n" + BS + "midrule" + "\n")
+        for k in kinds:
+            example = KIND_EXAMPLES.get(k["kind"])
+            if example:
+                assert example in texts[k["top_sha"]].replace("*", "").replace("`", ""), (k["kind"], k["top_family"])
+            cell = f"``{tex(example)}''" if example else "---"
+            fh.write(f"{k['kind']} & {n(k['skills'])} & {round(k['act_pct'])}{BS}% & {cell} " + BS * 2 + "\n")
+        fh.write(BS + "bottomrule" + "\n" + BS + "end{tabular}" + "\n")
+    by = {k["kind"]: k for k in d["kinds"]}
+    dep, lead, met = by["Deployment, release and CI/CD"], by["Engineering leadership"], by["Metrics and developer experience"]
+    put("KindDeployPct", str(round(100 * dep["skills"] / d["skills"]))); put("KindDeployAct", str(round(dep["act_pct"])))
+    put("KindDeployActCopied", str(round(dep["act_copied_pct"]))); put("KindDeployActOwn", str(round(dep["act_own_pct"])))
+    put("KindLeadAct", str(round(lead["act_pct"]))); put("KindLeadActCopied", str(round(lead["act_copied_pct"]))); put("KindLeadActOwn", str(round(lead["act_own_pct"])))
+    put("KindMetAct", str(round(met["act_pct"]))); put("KindMetActOwn", str(round(met["act_own_pct"])))
+    put("KindOtherPct", str(round(100 * by["Other"]["skills"] / d["skills"])))
+    ctx = " ".join(duckdb.sql("SELECT text FROM 'data/productivity/matched_texts/context.parquet'").df().text).replace("*", "")
+    ctx = " ".join(ctx.split())
+    for quote in ("label the fix PR so the weekly DORA report can compute change-failure rate / MTTR", "DORA: daily deploys, MTTR < 15 min, change failure rate < 1%"):
+        assert quote in ctx, quote
+
+
+def purpose_corrected() -> None:
+    """Share of actions corrected by the labels of the second author (purpose_corrected.py)."""
+    c = json.load(open("validation/llm/purpose/human/corrected.json"))["action"]["calibrated"]
+    put("PurpActCorrected", pct(c["pct"])); put("PurpActCorrectedLo", pct(c["lo"])); put("PurpActCorrectedHi", pct(c["hi"]))
+
+
+def reference_delivery() -> None:
+    """Observed delivery of the repositories with a reference against matched repositories without one (reference_delivery.py)."""
+    d = json.load(open("data/delivery/reference_summary.json"))
+    sk, af = d["skills"], d["agent_files"]
+    for key, g in (("Copied", sk["copied_only"]), ("OwnAct", sk["own_action"]), ("Proj", af["project"])):
+        put(f"Del{key}N", n(g["matched"]))
+        put(f"Del{key}Rel", str(round(100 * g["any_release"]["case"]))); put(f"Del{key}RelCtl", str(round(100 * g["any_release"]["control"])))
+        put(f"Del{key}Fail", str(round(100 * g["failed_share"]["case"]))); put(f"Del{key}FailCtl", str(round(100 * g["failed_share"]["control"])))
+        put(f"Del{key}Check", str(round(100 * g["any_check"]["case"]))); put(f"Del{key}CheckCtl", str(round(100 * g["any_check"]["control"])))
+    for key, g in (("Copied", sk["copied_only"]), ("OwnAct", sk["own_action"])):
+        lo, hi = (round(100 * g["any_release"][k]) for k in ("lo", "hi"))
+        put(f"Del{key}RelLo", f"{lo:+d}".replace("-", "$-$").replace("+", "$+$")); put(f"Del{key}RelHi", f"{hi:+d}".replace("-", "$-$").replace("+", "$+$"))
+    for g in list(sk.values()) + list(af.values()):  # the sentence of the paper: no group releases more, none fails less
+        assert g["any_release"]["lo"] < 0 and g["failed_share"]["lo"] > -0.05, g
 
 
 def write_macros() -> None:
@@ -864,4 +1051,10 @@ if __name__ == "__main__":
     loose()
     purpose()
     framework_content()
+    skill_kinds()
+    reference_context()
+    reference_origin()
+    reference_delivery()
+    purpose_corrected()
+    reference_kinds()
     write_macros()

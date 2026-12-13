@@ -1,0 +1,338 @@
+{
+ "skills": 1445,
+ "families": 769,
+ "families_one_owner": 611,
+ "repos": 1426,
+ "copied": {
+  "min_owners": 20,
+  "families": 13,
+  "skills": 386,
+  "repos": 859,
+  "repos_pct": 60.23842917251052,
+  "act_pct": 23.05699481865285,
+  "men_pct": 71.76165803108809,
+  "top": [
+   {
+    "name": "deployment-pipeline-design",
+    "owners": 310
+   },
+   {
+    "name": "git-workflow-and-versioning",
+    "owners": 258
+   },
+   {
+    "name": "code-review-ai-ai-review",
+    "owners": 250
+   },
+   {
+    "name": "deployment-engineer",
+    "owners": 240
+   },
+   {
+    "name": "dx-optimizer",
+    "owners": 173
+   },
+   {
+    "name": "release-manager",
+    "owners": 102
+   },
+   {
+    "name": "cto-advisor",
+    "owners": 91
+   },
+   {
+    "name": "org-health-diagnostic",
+    "owners": 87
+   },
+   {
+    "name": "cto-advisor",
+    "owners": 75
+   },
+   {
+    "name": "vpe-advisor",
+    "owners": 35
+   },
+   {
+    "name": "agent-code-goal-planner",
+    "owners": 28
+   },
+   {
+    "name": "vpe-review",
+    "owners": 28
+   },
+   {
+    "name": "deployment-pipeline-design",
+    "owners": 24
+   }
+  ]
+ },
+ "own": {
+  "skills": 731,
+  "repos": 404,
+  "act_pct": 50.88919288645691,
+  "men_pct": 45.280437756497946
+ },
+ "readme": {
+  "repos_found": 1230,
+  "with_readme": 1109,
+  "refers_copied_only": 0.48,
+  "refers_own": 25.7396449704142,
+  "n_copied_only": 625,
+  "n_own": 338,
+  "measures": 21,
+  "measures_act_pct": 80.95238095238095,
+  "measures_examples": [
+   "rinaldofesta/cto-os-skills",
+   "bamdadd/lintel",
+   "konflux-ci/konflux-devlake-mcp",
+   "juangracia/gitrespect",
+   "swapniltamse/claude-staff-engineer",
+   "redhat-appstudio/dora-metrics",
+   "rd-dcs/venutian-antfarm",
+   "paruff/fawkes",
+   "workweave/cursor-plugin",
+   "cloud-forest-analytics/evergreen",
+   "rafaumeu/project-excellence-v9",
+   "paruff/ufawkesobs"
+  ]
+ },
+ "codes_action": {
+  "source": 28.095238095238095,
+  "script": 15.079365079365079,
+  "formula": 3.492063492063492,
+  "tiers": 25.238095238095237,
+  "report": 46.03174603174603
+ },
+ "codes_mention": {
+  "source": 23.834886817576564,
+  "script": 1.8641810918774968,
+  "formula": 0.9320905459387484,
+  "tiers": 7.8561917443408795,
+  "report": 15.84553928095872
+ },
+ "codes_action_n": 630,
+ "context": {
+  "repos": 619,
+  "with_readme": 547,
+  "readme_refers": 15.904936014625228,
+  "measures": 37,
+  "measures_pct": 5.977382875605816
+ },
+ "stability": [
+  {
+   "threshold": 0.2,
+   "repos_pct": 60.51893408134642,
+   "copied_act": 22.70408163265306,
+   "own_act": 51.599443671766345
+  },
+  {
+   "threshold": 0.3,
+   "repos_pct": 60.308555399719495,
+   "copied_act": 22.87917737789203,
+   "own_act": 51.031636863823934
+  },
+  {
+   "threshold": 0.5,
+   "repos_pct": 60.09817671809257,
+   "copied_act": 23.71967654986523,
+   "own_act": 50.06657789613848
+  },
+  {
+   "threshold": 0.6,
+   "repos_pct": 59.95792426367461,
+   "copied_act": 23.756906077348066,
+   "own_act": 49.60629921259843
+  },
+  {
+   "threshold": 0.8,
+   "repos_pct": 59.1164095371669,
+   "copied_act": 24.33234421364985,
+   "own_act": 47.83147459727385
+  }
+ ],
+ "compare": {
+  "copied": {
+   "in_description": 11.139896373056994,
+   "command": 21.761658031088082,
+   "manager": 28.238341968911918,
+   "rework": 0.0,
+   "other_script": 0.0,
+   "tiers": 5.958549222797927,
+   "source": 28.756476683937827,
+   "script": 15.284974093264248,
+   "n": 386
+  },
+  "own": {
+   "in_description": 27.63337893296854,
+   "command": 12.99589603283174,
+   "manager": 35.294117647058826,
+   "rework": 2.8727770177838576,
+   "other_script": 2.7359781121751023,
+   "tiers": 20.24623803009576,
+   "source": 25.85499316005472,
+   "script": 5.60875512995896,
+   "n": 731
+  },
+  "action": {
+   "in_description": 33.17460317460317,
+   "command": 22.53968253968254,
+   "manager": 46.98412698412698,
+   "rework": 4.920634920634921,
+   "other_script": 1.4285714285714286,
+   "tiers": 25.238095238095237,
+   "source": 28.095238095238095,
+   "script": 15.079365079365079,
+   "n": 630
+  },
+  "mention": {
+   "in_description": 8.921438082556591,
+   "command": 13.581890812250332,
+   "manager": 27.163781624500665,
+   "rework": 1.0652463382157125,
+   "other_script": 1.3315579227696404,
+   "tiers": 7.8561917443408795,
+   "source": 23.834886817576564,
+   "script": 1.8641810918774968,
+   "n": 751
+  }
+ },
+ "copies_edit": {
+  "versions": 386,
+  "same_reference_lines": 362,
+  "same_pct": 93.78238341968913,
+  "numbers_changed": 2,
+  "one_owner_versions": 301,
+  "one_owner_same": 282,
+  "one_owner_same_pct": 93.68770764119601
+ },
+ "by_family": {
+  "action": {
+   "in_description": 43.14033379624039,
+   "manager": 42.032967032967036,
+   "n": 364
+  },
+  "mention": {
+   "in_description": 16.115702479338843,
+   "manager": 37.46556473829201,
+   "n": 363
+  }
+ },
+ "tiers": {
+  "skills": 240,
+  "state_year": 73,
+  "state_year_pct": 30.416666666666664,
+  "cfr_15": 60,
+  "cfr_5": 13
+ },
+ "kinds": [
+  {
+   "kind": "Deployment, release and CI/CD",
+   "skills": 484,
+   "families": 201,
+   "repos": 936,
+   "act_pct": 33.67768595041322,
+   "act_copied_pct": 2.525252525252525,
+   "act_own_pct": 46.2962962962963,
+   "top_family": "deployment-pipeline-design",
+   "top_owners": 310,
+   "top_sha": "01412bb94d43a3ff56d2e45a195a9c8bde77da58"
+  },
+  {
+   "kind": "Other",
+   "skills": 317,
+   "families": 260,
+   "repos": 255,
+   "act_pct": 33.753943217665615,
+   "act_copied_pct": null,
+   "act_own_pct": 36.0,
+   "top_family": "agent-protocol",
+   "top_owners": 15,
+   "top_sha": "318cd32127ff1f61e600b4abd56772126e8f1647"
+  },
+  {
+   "kind": "Review and testing",
+   "skills": 204,
+   "families": 46,
+   "repos": 325,
+   "act_pct": 43.13725490196079,
+   "act_copied_pct": 0.0,
+   "act_own_pct": 66.66666666666666,
+   "top_family": "code-review-ai-ai-review",
+   "top_owners": 250,
+   "top_sha": "01f68cdce206bdc5f8527c910ca7e7f229332213"
+  },
+  {
+   "kind": "Engineering leadership",
+   "skills": 203,
+   "families": 99,
+   "repos": 268,
+   "act_pct": 64.5320197044335,
+   "act_copied_pct": 92.6829268292683,
+   "act_own_pct": 42.857142857142854,
+   "top_family": "cto-advisor",
+   "top_owners": 91,
+   "top_sha": "0262d989d3fac6adf6c71f5f08675ca147fb0ef1"
+  },
+  {
+   "kind": "Metrics and developer experience",
+   "skills": 155,
+   "families": 107,
+   "repos": 298,
+   "act_pct": 65.80645161290323,
+   "act_copied_pct": 12.5,
+   "act_own_pct": 83.33333333333334,
+   "top_family": "dx-optimizer",
+   "top_owners": 173,
+   "top_sha": "04f46fa13735931768d4366bf92cab0a7c34b8a6"
+  },
+  {
+   "kind": "Incidents and reliability",
+   "skills": 42,
+   "families": 31,
+   "repos": 55,
+   "act_pct": 47.61904761904761,
+   "act_copied_pct": null,
+   "act_own_pct": 44.44444444444444,
+   "top_family": "qcsd-production-swarm",
+   "top_owners": 5,
+   "top_sha": "9ecfd806417db5a5ec032e339963949c715dc9be"
+  },
+  {
+   "kind": "Retrospectives and planning",
+   "skills": 40,
+   "families": 25,
+   "repos": 51,
+   "act_pct": 47.5,
+   "act_copied_pct": 100.0,
+   "act_own_pct": 42.857142857142854,
+   "top_family": "agent-code-goal-planner",
+   "top_owners": 28,
+   "top_sha": "45e07a121c86bd9a98290dce16d22826e1c4af0d"
+  }
+ ],
+ "kinds_named_by_name_only": 930,
+ "guard_skills": {
+  "misuse": 4.083044982698962,
+  "invent": 1.1764705882352942
+ },
+ "agent_files": {
+  "project_repos": 206,
+  "project_readme_refers": 38.83495145631068,
+  "project_measures": 16.990291262135923,
+  "on_demand_repos": 341,
+  "on_demand_readme_refers": 2.0527859237536656,
+  "measuring_repos": 42,
+  "measuring_measures": 23,
+  "measuring_measures_pct": 54.761904761904766,
+  "on_demand_files": 381,
+  "on_demand_copy_of_skill": 27.559055118110237,
+  "guard": {
+   "misuse": 1.5723270440251573,
+   "invent": 2.6729559748427674
+  }
+ },
+ "both": {
+  "skill_repos_with_agent_files": 800,
+  "also_reference_in_agent_file": 58
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "skills": {
+  "sampled": 59466,
+  "word": 901,
+  "word_and_metric": 6,
+  "metric": 46,
+  "rated": 300
+ },
+ "context": {
+  "sampled": 57724,
+  "word": 381,
+  "word_and_metric": 2,
+  "metric": 14,
+  "rated": 300
+ }
+}

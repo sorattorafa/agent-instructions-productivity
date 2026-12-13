@@ -1,0 +1,267 @@
+{
+ "skills": {
+  "n": 1445,
+  "act": 630,
+  "mention": 751,
+  "act_pct": 43.59861591695502,
+  "mention_pct": 51.97231833910034,
+  "target": 325,
+  "measure": 305,
+  "passing": 640,
+  "role": 111
+ },
+ "all": {
+  "n": 2081,
+  "act": 909,
+  "mention": 1078,
+  "act_pct": 43.680922633349354,
+  "mention_pct": 51.80201826045171,
+  "target": 492,
+  "measure": 417,
+  "passing": 873,
+  "role": 205
+ },
+ "context": {
+  "n": 636,
+  "act": 279,
+  "mention": 327,
+  "act_pct": 43.86792452830189,
+  "mention_pct": 51.41509433962265,
+  "target": 167,
+  "measure": 112,
+  "passing": 233,
+  "role": 94
+ },
+ "kinds": {
+  "Deployment, release and CI/CD": {
+   "n": 412,
+   "act": 109,
+   "mention": 275,
+   "act_pct": 26.45631067961165,
+   "mention_pct": 66.74757281553399,
+   "target": 82,
+   "measure": 27,
+   "passing": 204,
+   "role": 71,
+   "names": 158
+  },
+  "Engineering leadership": {
+   "n": 190,
+   "act": 128,
+   "mention": 54,
+   "act_pct": 67.36842105263158,
+   "mention_pct": 28.421052631578945,
+   "target": 53,
+   "measure": 75,
+   "passing": 38,
+   "role": 16,
+   "names": 73
+  },
+  "Metrics and developer experience": {
+   "n": 142,
+   "act": 91,
+   "mention": 46,
+   "act_pct": 64.08450704225352,
+   "mention_pct": 32.3943661971831,
+   "target": 5,
+   "measure": 86,
+   "passing": 46,
+   "role": 0,
+   "names": 75
+  },
+  "Review and testing": {
+   "n": 115,
+   "act": 21,
+   "mention": 89,
+   "act_pct": 18.26086956521739,
+   "mention_pct": 77.39130434782608,
+   "target": 5,
+   "measure": 16,
+   "passing": 84,
+   "role": 5,
+   "names": 49
+  },
+  "Incidents and reliability": {
+   "n": 40,
+   "act": 18,
+   "mention": 21,
+   "act_pct": 45.0,
+   "mention_pct": 52.5,
+   "target": 5,
+   "measure": 13,
+   "passing": 18,
+   "role": 3,
+   "names": 26
+  },
+  "Retrospectives and planning": {
+   "n": 31,
+   "act": 16,
+   "mention": 14,
+   "act_pct": 51.61290322580645,
+   "mention_pct": 45.16129032258064,
+   "target": 7,
+   "measure": 9,
+   "passing": 14,
+   "role": 0,
+   "names": 16
+  },
+  "Other names": {
+   "n": 350,
+   "act": 117,
+   "mention": 223,
+   "act_pct": 33.42857142857143,
+   "mention_pct": 63.714285714285715,
+   "target": 50,
+   "measure": 67,
+   "passing": 209,
+   "role": 14,
+   "names": 282
+  },
+  "No name field": {
+   "n": 165,
+   "act": 130,
+   "mention": 29,
+   "act_pct": 78.78787878787878,
+   "mention_pct": 17.575757575757574,
+   "target": 118,
+   "measure": 12,
+   "passing": 27,
+   "role": 2,
+   "names": 1
+  }
+ },
+ "top_names": {
+  "git-workflow-and-versioning": {
+   "n": 63,
+   "act": 0,
+   "mention": 63,
+   "act_pct": 0.0,
+   "mention_pct": 100.0,
+   "target": 0,
+   "measure": 0,
+   "passing": 63,
+   "role": 0
+  },
+  "deployment-pipeline-design": {
+   "n": 56,
+   "act": 5,
+   "mention": 47,
+   "act_pct": 8.928571428571429,
+   "mention_pct": 83.92857142857143,
+   "target": 5,
+   "measure": 0,
+   "passing": 47,
+   "role": 0
+  },
+  "deployment-engineer": {
+   "n": 51,
+   "act": 13,
+   "mention": 37,
+   "act_pct": 25.49019607843137,
+   "mention_pct": 72.54901960784314,
+   "target": 13,
+   "measure": 0,
+   "passing": 0,
+   "role": 37
+  },
+  "cto-advisor": {
+   "n": 51,
+   "act": 41,
+   "mention": 7,
+   "act_pct": 80.3921568627451,
+   "mention_pct": 13.725490196078432,
+   "target": 34,
+   "measure": 7,
+   "passing": 4,
+   "role": 3
+  },
+  "dx-optimizer": {
+   "n": 34,
+   "act": 5,
+   "mention": 25,
+   "act_pct": 14.705882352941178,
+   "mention_pct": 73.52941176470588,
+   "target": 4,
+   "measure": 1,
+   "passing": 25,
+   "role": 0
+  },
+  "code-review-ai-ai-review": {
+   "n": 31,
+   "act": 0,
+   "mention": 28,
+   "act_pct": 0.0,
+   "mention_pct": 90.32258064516128,
+   "target": 0,
+   "measure": 0,
+   "passing": 27,
+   "role": 1
+  },
+  "performance-testing-review-ai-review": {
+   "n": 30,
+   "act": 0,
+   "mention": 29,
+   "act_pct": 0.0,
+   "mention_pct": 96.66666666666667,
+   "target": 0,
+   "measure": 0,
+   "passing": 28,
+   "role": 1
+  },
+  "release-manager": {
+   "n": 24,
+   "act": 0,
+   "mention": 19,
+   "act_pct": 0.0,
+   "mention_pct": 79.16666666666666,
+   "target": 0,
+   "measure": 0,
+   "passing": 15,
+   "role": 4
+  },
+  "org-health-diagnostic": {
+   "n": 24,
+   "act": 24,
+   "mention": 0,
+   "act_pct": 100.0,
+   "mention_pct": 0.0,
+   "target": 0,
+   "measure": 24,
+   "passing": 0,
+   "role": 0
+  },
+  "vpe-advisor": {
+   "n": 13,
+   "act": 13,
+   "mention": 0,
+   "act_pct": 100.0,
+   "mention_pct": 0.0,
+   "target": 0,
+   "measure": 13,
+   "passing": 0,
+   "role": 0
+  },
+  "platform-engineering": {
+   "n": 12,
+   "act": 7,
+   "mention": 3,
+   "act_pct": 58.333333333333336,
+   "mention_pct": 25.0,
+   "target": 6,
+   "measure": 1,
+   "passing": 3,
+   "role": 0
+  },
+  "dora-metrics": {
+   "n": 10,
+   "act": 10,
+   "mention": 0,
+   "act_pct": 100.0,
+   "mention_pct": 0.0,
+   "target": 0,
+   "measure": 10,
+   "passing": 0,
+   "role": 0
+  }
+ }
+}

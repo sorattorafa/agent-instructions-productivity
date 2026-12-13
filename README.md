@@ -17,10 +17,13 @@ Contributions:
 - **A dataset of agent files** that complements GitSkills, with its
   collector.
 - **An analysis of every distinct file of both datasets**:
-  - **RQ1** — Which delivery practices do agent skills and agent files name?
-  - **RQ2** — Which delivery metrics do the files name?
-  - **RQ3** — When the files name delivery metrics, with what values and for
-    what purpose?
+  - **RQ1** — Which software delivery practices appear in agent skills and
+    agent files, and how common are they in each?
+  - **RQ2** — How often do these files refer to DORA, SPACE, DevEx, or their
+    metrics, and do the references ask the agent to act on a metric or only
+    mention it?
+  - **RQ3** — In which kinds of skills and agent files do the references
+    appear, and what do they ask the agent to do?
 
 Every number in the paper is a LaTeX macro written by `scripts/synthesis.py`
 from the files in `data/`; nothing is typed by hand.
@@ -34,13 +37,20 @@ from the files in `data/`; nothing is typed by hand.
 | `scripts/practice_human.py` | the author and the second coder against the model majority | `validation/practices/human/summary.json` |
 | `scripts/practice_repos.py` | repositories, regressions, both artifacts, repositories that name a metric (not in the paper) | `data/practices/repos_summary.json` |
 | `scripts/readme_baseline.py` | RQ2: the same patterns on the README of 30,000 sampled repositories per dataset | `data/readme_baseline/` |
+| `scripts/skill_types.py` | RQ3: kinds of skill with a reference, from keywords in the `name` field | `data/productivity/skill_types.json` |
+| `scripts/reference_context.py` | RQ3: line, heading and words around each reference in a skill | `data/productivity/reference_context.json` |
+| `scripts/reference_readmes.py` | RQ3: downloads the README and plugin manifests of every repository with a reference | `data/productivity/readmes/` (not tracked) |
+| `scripts/reference_origin.py` | RQ3: families of near-copies, copied and single-owner skills, READMEs, text around the reference, project files against files loaded on demand, stability under other thresholds, and one row per skill with a reference (content hash, family, owners, origin, purpose by the majority of three model labels, kind and the first line with the reference) | `data/productivity/reference_origin.json`, `data/productivity/reference_skills.csv` |
+| `scripts/reference_delivery.py` | RQ3: releases, pull requests and commit checks of the repositories with a reference, against sampled repositories without one of similar stars, age and commits | `data/delivery/reference_summary.json` |
 | `scripts/delivery_proxies.py`, `metric_given_delivery.py` | RQ2: releases and commit checks of the sampled repositories; share that names a metric among those with either | `data/delivery/`, `data/productivity/given_delivery.json` |
 | `scripts/metric_given_practice.py` | RQ2: share that names a metric among the files that name a practice or a release | `data/productivity/given_practice.json` |
 | `scripts/targets_human.py` | RQ3: the 33 project files with a target, one author against the model | `validation/llm/purpose/human/targets33_summary.json` |
 | `scripts/delivery_event.py` | before and after adoption (not in the paper; `synthesis.py` still reads its summary) | `data/delivery/summary_event_120.json` |
 | `scripts/productivity.py`, `framework_content.py` | files that name a framework or metric; which ones, values, near-copy groups | `data/productivity/` |
 | `scripts/purpose_agreement.py`, `purpose_human.py` | RQ3: purpose labels of the three models and of a second author | `validation/llm/purpose/` |
-| `scripts/figure_checks.py` | Fig. 1 | `paper/fig_checks.pdf` |
+| `scripts/claim_items.py`, `claim_agreement.py` | Files of the random samples that use the word productivity, how many of them contain a framework or metric, and the labels of the three models on whether they say how it would be measured | `validation/claims/` |
+| `scripts/purpose_corrected.py` | RQ2: shares of action and mention corrected by the labels of the second author, with bootstrap intervals | `validation/llm/purpose/human/corrected.json` |
+| `scripts/figure_checks.py` | Checks per file type, a plot that is not in the paper (the shares are in the text of RQ1) | `paper/fig_checks.pdf` |
 | `scripts/synthesis.py` | every number and table of the paper | `paper/numbers.tex`, `paper/tab_*.tex` |
 
 The per-file flags of the census (`data/practices/census_*/`) and the copy of
